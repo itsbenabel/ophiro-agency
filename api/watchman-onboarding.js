@@ -28,9 +28,6 @@ module.exports = async (req, res) => {
     res.setHeader('Allow', 'POST');
     return res.status(405).json({ error: 'Method not allowed' });
   }
-  const { RESEND_API_KEY, NOTIFY_EMAIL, FROM_EMAIL } = process.env;
-  if (!RESEND_API_KEY || !NOTIFY_EMAIL || !FROM_EMAIL) return res.status(500).json({ error: 'Not configured' });
-
   const b = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {});
   const id = String(b.session_id || '');
   if (!/^cs_(test|live)_[A-Za-z0-9]+$/.test(id)) return res.status(400).json({ error: 'Missing purchase reference' });
@@ -38,6 +35,12 @@ module.exports = async (req, res) => {
   let s;
   try { s = await stripe('GET', `checkout/sessions/${id}`); } catch (e) { return res.status(403).json({ error: 'Purchase not found' }); }
   if (!isPaidWatchman(s)) return res.status(403).json({ error: 'Purchase not confirmed' });
+
+  const { RESEND_API_KEY, NOTIFY_EMAIL, FROM_EMAIL } = process.env;
+  if (!RESEND_API_KEY || !NOTIFY_EMAIL || !FROM_EMAIL) {
+    console.error('onboarding: Resend env vars missing');
+    return res.status(500).json({ error: 'Not configured' });
+  }
 
   const d = {
     website: clip(b.website, 300), business_type: clip(b.business_type, 100), spend: clip(b.spend, 100),
