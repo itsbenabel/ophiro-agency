@@ -196,15 +196,16 @@ footer a{color:var(--ink-2)}
 @media (prefers-reduced-motion: reduce){.marquee{mask-image:none;-webkit-mask-image:none}.marquee-track{width:auto;animation:none}.logo-row{flex-wrap:wrap;justify-content:center;gap:28px 40px}.logo-row[aria-hidden]{display:none}}
 
 /* embedded checkout panel */
-.checkout-backdrop{position:fixed;inset:0;z-index:90;background:rgba(11,29,58,.55)}
-.checkout{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:91;margin:0;overflow:auto;overscroll-behavior:contain;border:0;padding:0;width:min(560px,calc(100% - 32px));max-height:calc(100dvh - 32px);border-radius:16px;background:var(--surface);color:var(--ink);box-shadow:0 24px 64px rgba(0,0,0,.25)}
-.checkout-head{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px 14px 20px;background:var(--surface);border-bottom:1px solid var(--line)}
+.checkout-backdrop{position:fixed;inset:0;z-index:90;background:rgba(11,29,58,.55);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:32px 16px}
+.checkout-backdrop[hidden]{display:none}
+.checkout{position:static;display:block;margin:0 auto;border:0;padding:0;width:100%;max-width:560px;border-radius:16px;overflow:hidden;background:var(--surface);color:var(--ink);box-shadow:0 24px 64px rgba(0,0,0,.25)}
+.checkout-head{position:sticky;top:-32px;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px 14px 20px;background:var(--surface);border-bottom:1px solid var(--line)}
 .checkout-head strong{font-size:1rem}
 .checkout-close{min-width:44px;min-height:44px;border:0;background:transparent;color:var(--ink-2);font-size:1.6rem;line-height:1;cursor:pointer;border-radius:8px}
 .checkout-close:hover{background:var(--surface-2)}
 .checkout-body{padding:8px 0 16px;min-height:420px;background:#fff}
 .checkout-status{padding:48px 24px;text-align:center;color:#5b6880}
-@media (max-width:600px){.checkout{top:0;left:0;transform:none;width:100%;max-width:100%;max-height:100dvh;height:100dvh;border-radius:0}}
+@media (max-width:600px){.checkout-backdrop{padding:0}.checkout{max-width:none;min-height:100dvh;border-radius:0}.checkout-head{top:0}}
 
 /* notice for unconfigured checkout */
 .notice{position:fixed;left:50%;bottom:88px;transform:translateX(-50%);max-width:min(520px,calc(100% - 32px));background:var(--ink);color:var(--bg);padding:14px 18px;border-radius:10px;font-size:.92rem;z-index:80;display:none}
@@ -426,11 +427,12 @@ footer a{color:var(--ink-2)}
 </footer>
 
 <div class="mobile-cta" aria-hidden="true"><a class="btn" href="#" data-checkout data-cta="mobile-sticky" tabindex="-1">Get <span data-product>Watchman</span> for <span data-price>£17</span></a></div>
-<div class="checkout-backdrop" id="checkout-backdrop" hidden></div>
+<div class="checkout-backdrop" id="checkout-backdrop" hidden>
 <dialog class="checkout" id="checkout" aria-labelledby="checkout-title" aria-modal="true">
   <div class="checkout-head"><strong id="checkout-title">Get <span data-product>Watchman</span></strong><button type="button" class="checkout-close" data-close aria-label="Close checkout">&times;</button></div>
   <div class="checkout-body"><p class="checkout-status" id="checkout-status">Loading secure checkout…</p><div id="checkout-mount"></div></div>
 </dialog>
+</div>
 <div class="notice" role="status" aria-live="polite" id="notice"></div>
 
 <script>
@@ -507,11 +509,11 @@ footer a{color:var(--ink-2)}
   function closeCheckout(){ if (dlg.open) dlg.close(); }
   dlg.addEventListener("close", function(){ backdrop.hidden = true; document.body.style.overflow = ""; if (opener) opener.focus(); });
   dlg.querySelector("[data-close]").addEventListener("click", closeCheckout);
-  backdrop.addEventListener("click", closeCheckout);
+  backdrop.addEventListener("click", function(e){ if (e.target === backdrop) closeCheckout(); });
   document.addEventListener("keydown", function(e){ if (e.key === "Escape" && dlg.open) closeCheckout(); });
 
   async function openCheckout(){
-    backdrop.hidden = false; dlg.show(); dlg.querySelector("[data-close]").focus(); document.body.style.overflow = "hidden";
+    backdrop.hidden = false; backdrop.scrollTop = 0; dlg.show(); dlg.querySelector("[data-close]").focus(); document.body.style.overflow = "hidden";
     if (embedded && embeddedCur === cur) return;           /* reuse the session already open */
     if (embedded) { embedded.destroy(); embedded = null; }
     statusEl.hidden = false; statusEl.textContent = "Loading secure checkout…";
