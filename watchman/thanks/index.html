@@ -82,7 +82,7 @@ p{margin:0 0 1em}
   <section id="state-paid" hidden>
     <span class="badge">Payment confirmed</span>
     <h1>You're in<span data-name></span>. Let's get Watchman watching.</h1>
-    <p class="muted">We've emailed your access link to <strong data-email>your inbox</strong>, so you can come back to this page any time.</p>
+    <p class="muted">Your access link is on its way to <strong data-email>your inbox</strong>, so you can come back to this page any time.</p>
 
     <ol class="steps">
       <li class="step primary">
@@ -138,7 +138,7 @@ p{margin:0 0 1em}
   }
 
   function paid(d){
-    if (d.name) document.querySelector("[data-name]").textContent = ", " + d.name.split(" ")[0];
+    if (d.name) { var f = d.name.trim().split(/\s+/)[0]; document.querySelector("[data-name]").textContent = ", " + f.charAt(0).toUpperCase() + f.slice(1).toLowerCase(); }
     if (d.email) document.querySelector("[data-email]").textContent = d.email;
     document.querySelector("[data-onboarding]").href = C.onboardingUrl + "?session_id=" + encodeURIComponent(id);
     setLink("[data-kit]", C.kitUrl, "Kit coming soon");
