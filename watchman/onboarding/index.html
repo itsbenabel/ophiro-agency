@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Personalise Watchman | Ophiro</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f7f4; --surface:#ffffff; --surface-2:#f0f0ec;
+  --ink:#0b1d3a; --ink-2:#3b4a63; --ink-3:#5b6880;
+  --line:#e2e2dc; --accent:#1f6a9e; --accent-ink:#ffffff; --accent-soft:#e4eff7;
+  --ok:#2f6b4f; --ok-soft:#e6efe9; --amber:#8a5a00; --amber-soft:#fbf0d9; --focus:#1f5fbf;
+  --radius:12px; --shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.06);
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#121413; --surface:#1a1d1b; --surface-2:#222623;
+    --ink:#eef0ec; --ink-2:#c2c7c2; --ink-3:#9aa09b;
+    --line:#2e332f; --accent:#6cb4e4; --accent-ink:#08172b; --accent-soft:#16283a;
+    --ok:#6fbf93; --ok-soft:#1d2e25; --amber:#f0b54a; --amber-soft:#2e2414; --focus:#8ab4ff;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.3);
+    color-scheme:dark;
+  }
+  :root:not([data-theme="light"]) .logo{filter:brightness(0) invert(1)}
+}
+*{box-sizing:border-box}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:6px}
+a{color:var(--accent)}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px}
+header{border-bottom:1px solid var(--line)}
+header .wrap{height:64px;display:flex;align-items:center}
+.logo{display:block;height:26px;width:auto}
+main{padding:56px 0 80px}
+h1{font-size:clamp(1.8rem,4.5vw,2.6rem);line-height:1.15;letter-spacing:-.02em;margin:0 0 12px}
+h2{font-size:1.15rem;margin:0 0 4px;letter-spacing:-.01em}
+p{margin:0 0 1em}
+.muted{color:var(--ink-2)}
+.small{font-size:.875rem;color:var(--ink-3)}
+.badge{display:inline-flex;align-items:center;gap:8px;font-size:.82rem;font-weight:600;color:var(--ok);background:var(--ok-soft);padding:6px 12px;border-radius:999px;margin-bottom:18px}
+.steps{list-style:none;padding:0;margin:36px 0 0;display:grid;gap:16px}
+.step{display:grid;grid-template-columns:40px 1fr;gap:16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+.step.primary{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),var(--shadow)}
+.num{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-weight:700}
+.step p{color:var(--ink-2);margin:0 0 14px}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-ink);font-weight:600;text-decoration:none;border:0;border-radius:10px;padding:12px 20px;min-height:44px;line-height:20px;transition:filter .15s ease-out}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--accent);box-shadow:inset 0 0 0 1.5px var(--accent)}
+.btn[aria-disabled="true"]{opacity:.45;pointer-events:none}
+.pending{font-size:.8rem;color:var(--amber);margin-left:10px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+.spinner{width:28px;height:28px;border:3px solid var(--line);border-top-color:var(--accent);border-radius:50%;animation:spin .8s linear infinite;margin-bottom:16px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.help{margin-top:40px;padding-top:24px;border-top:1px solid var(--line)}
+
+form{margin-top:32px;display:grid;gap:20px}
+fieldset{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);padding:22px 22px 8px;margin:0}
+legend{font-weight:700;font-size:1.05rem;padding:0 6px;margin-left:-6px}
+.field{margin-bottom:18px}
+.field>label,.q{display:block;font-weight:600;font-size:.95rem;margin-bottom:6px}
+.hint{display:block;font-weight:400;font-size:.85rem;color:var(--ink-3);margin-top:2px}
+input[type=text],input[type=url],select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 12px;min-height:44px}
+textarea{min-height:88px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:8px 14px;min-height:44px;cursor:pointer;font-size:.92rem;background:var(--bg)}
+.opts input{accent-color:var(--accent);margin:0}
+.opts label:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
+.check{display:flex;gap:12px;align-items:flex-start;margin-bottom:14px;cursor:pointer}
+.check input{accent-color:var(--accent);width:20px;height:20px;margin-top:2px;flex:none}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px}
+.btn{cursor:pointer;font:inherit;font-weight:600}
+.link{color:var(--ink-2)}
+.error{color:#b42318;font-size:.92rem}
+pre{white-space:pre-wrap;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:16px;font-size:.85rem;line-height:1.55;max-height:360px;overflow:auto}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a href="/watchman"><img class="logo" src="/watchman/ophiro-logo-416.png" alt="Ophiro" width="104" height="26"></a></div></header>
+<main class="wrap" id="main">
+
+<section id="state-form">
+  <span class="badge">Optional · about 3 minutes</span>
+  <h1>Personalise your Watchman</h1>
+  <p class="muted">Your answers set what Watchman checks, how it judges your numbers and how it reports. Skip anything you're unsure of. Your kit stays available either way.</p>
+  <p><a class="link" data-back href="#">Skip for now and go to my kit</a></p>
+
+  <form id="onboarding" novalidate>
+    <fieldset>
+      <legend>Your business</legend>
+      <div class="field"><label for="website">Business website</label><input type="url" id="website" name="website" placeholder="https://" autocomplete="url"></div>
+      <div class="field"><span class="q" id="q-type">What kind of business is it?</span>
+        <div class="opts" role="radiogroup" aria-labelledby="q-type">
+          <label><input type="radio" name="business_type" value="Lead generation">Lead generation</label>
+          <label><input type="radio" name="business_type" value="Ecommerce">Ecommerce</label>
+          <label><input type="radio" name="business_type" value="Both">Both</label>
+          <label><input type="radio" name="business_type" value="Other">Other</label>
+        </div></div>
+      <div class="field"><label for="spend">Monthly Google Ads spend</label>
+        <select id="spend" name="spend"><option value="">Choose…</option><option>Under £1,000</option><option>£1,000 to £3,000</option><option>£3,000 to £10,000</option><option>£10,000 to £30,000</option><option>Over £30,000</option></select></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>What good looks like</legend>
+      <div class="field"><span class="q" id="q-obj">Main goal for your ads</span>
+        <div class="opts" role="radiogroup" aria-labelledby="q-obj">
+          <label><input type="radio" name="objective" value="More enquiries">More enquiries</label>
+          <label><input type="radio" name="objective" value="Lower cost per lead">Lower cost per lead</label>
+          <label><input type="radio" name="objective" value="More sales / revenue">More sales or revenue</label>
+          <label><input type="radio" name="objective" value="Better ROAS">Better ROAS</label>
+          <label><input type="radio" name="objective" value="Less wasted spend">Less wasted spend</label>
+        </div></div>
+      <div class="field"><label for="target">Target cost per lead, CPA or ROAS<span class="hint">For example "£60 per lead" or "4x ROAS". Leave blank if you don't know.</span></label><input type="text" id="target" name="target"></div>
+      <div class="field"><span class="q" id="q-mgmt">Who manages the account today?</span>
+        <div class="opts" role="radiogroup" aria-labelledby="q-mgmt">
+          <label><input type="radio" name="management" value="Me">Me</label>
+          <label><input type="radio" name="management" value="Someone in my team">Someone in my team</label>
+          <label><input type="radio" name="management" value="An agency or freelancer">An agency or freelancer</label>
+          <label><input type="radio" name="management" value="Nobody at the moment">Nobody at the moment</label>
+        </div></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Checks and reports</legend>
+      <div class="field"><span class="q" id="q-checks">Which checks do you want?<span class="hint">All are on by default.</span></span>
+        <div class="opts" role="group" aria-labelledby="q-checks">
+          <label><input type="checkbox" name="checks" value="Performance summary" checked>Performance summary</label>
+          <label><input type="checkbox" name="checks" value="Performance and delivery alerts" checked>Performance and delivery alerts</label>
+          <label><input type="checkbox" name="checks" value="Search term waste" checked>Search term waste</label>
+          <label><input type="checkbox" name="checks" value="Change history and account activity" checked>Change history and activity</label>
+          <label><input type="checkbox" name="checks" value="Account health" checked>Account health</label>
+          <label><input type="checkbox" name="checks" value="Monthly summary" checked>Monthly summary</label>
+        </div></div>
+      <div class="field"><label for="frequency">How often do you want a report?</label>
+        <select id="frequency" name="frequency"><option value="Recommended defaults">Recommended defaults (daily summary, weekly deeper checks)</option><option>Daily</option><option>Weekly</option><option>Only when something needs attention</option></select></div>
+      <div class="field"><label for="ai_tool">Which AI tool will you use?</label>
+        <select id="ai_tool" name="ai_tool"><option value="">Choose…</option><option>ChatGPT</option><option>Claude</option><option>Grok</option><option>Other</option><option>Not sure yet</option></select></div>
+      <div class="field"><label for="delivery">Where should reports go?<span class="hint">For example "email", "Slack" or "just in the chat".</span></label><input type="text" id="delivery" name="delivery"></div>
+      <div class="field"><label for="accounts">How many Google Ads accounts?</label>
+        <select id="accounts" name="accounts"><option value="">Choose…</option><option>1</option><option>2 to 5</option><option>6 or more</option></select></div>
+      <div class="field"><label for="notes">Anything Watchman should know?<span class="hint">Seasonality, campaigns to ignore, recent changes, how you define a good lead.</span></label><textarea id="notes" name="notes"></textarea></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Staying in touch</legend>
+      <label class="check"><input type="checkbox" name="consent_marketing"><span>Send me occasional Google Ads tips and Watchman updates from Ophiro. Unsubscribe any time.</span></label>
+      <label class="check"><input type="checkbox" name="consent_review"><span>I'd be open to a professional review of my account by Ophiro if Watchman finds something worth a closer look.</span></label>
+    </fieldset>
+
+    <div class="actions">
+      <button class="btn" type="submit" id="submit">Save my settings</button>
+      <span class="error" id="error" role="alert"></span>
+    </div>
+  </form>
+</section>
+
+<section id="state-done" hidden>
+  <span class="badge">Settings saved</span>
+  <h1>Your Watchman is personalised</h1>
+  <p class="muted">Copy these settings and paste them into your AI tool along with the Watchman instructions. The setup guide shows exactly where.</p>
+  <pre id="settings"></pre>
+  <div class="actions"><button class="btn" type="button" id="copy">Copy my settings</button><a class="btn ghost" data-back href="#">Go to my kit</a></div>
+</section>
+
+<section id="state-unpaid" class="panel" hidden>
+  <h1>We couldn't find your purchase</h1>
+  <p class="muted">Open this page from the link in your Watchman access email, or from your thank-you page.</p>
+  <p><a class="btn ghost" href="/watchman">Back to Watchman</a></p>
+</section>
+
+</main>
+<script>
+(function(){
+  var id = new URLSearchParams(location.search).get("session_id") || "";
+  var show = function(n){ ["form","done","unpaid"].forEach(function(s){ document.getElementById("state-"+s).hidden = (s !== n); }); window.scrollTo(0,0); };
+  if (!/^cs_(test|live)_/.test(id)) { show("unpaid"); return; }
+  var back = "/watchman/thanks?session_id=" + encodeURIComponent(id);
+  document.querySelectorAll("[data-back]").forEach(function(a){ a.href = back; });
+
+  var form = document.getElementById("onboarding"), btn = document.getElementById("submit"), err = document.getElementById("error");
+
+  function collect(){
+    var fd = new FormData(form), d = { session_id: id, checks: fd.getAll("checks") };
+    ["website","business_type","spend","objective","target","management","frequency","ai_tool","delivery","accounts","notes"].forEach(function(k){ d[k] = (fd.get(k) || "").toString().trim(); });
+    d.consent_marketing = !!fd.get("consent_marketing"); d.consent_review = !!fd.get("consent_review");
+    return d;
+  }
+
+  function settingsText(d){
+    var L = ["WATCHMAN SETTINGS (use these alongside the Watchman instructions)", ""];
+    var add = function(k, v){ if (v) L.push(k + ": " + v); };
+    add("Business website", d.website); add("Business type", d.business_type); add("Monthly ad spend", d.spend);
+    add("Primary objective", d.objective); add("Target", d.target); add("Account managed by", d.management);
+    add("Number of accounts", d.accounts); add("AI tool", d.ai_tool);
+    L.push("Checks enabled: " + (d.checks.length ? d.checks.join(", ") : "none selected, use recommended defaults"));
+    add("Report frequency", d.frequency); add("Report delivery", d.delivery);
+    if (d.notes) { L.push(""); L.push("Context: " + d.notes); }
+    L.push(""); L.push("Read-only: never change campaigns, budgets, bids or exclusions. Recommend actions only.");
+    if (d.management === "An agency or freelancer") L.push("An agency manages this account. Report changes neutrally as 'worth reviewing'; do not judge the agency without evidence.");
+    if (!d.consent_review) L.push("Do not suggest Ophiro's professional review unless I ask.");
+    return L.join("\n");
+  }
+
+  form.addEventListener("submit", async function(e){
+    e.preventDefault(); err.textContent = "";
+    var d = collect();
+    btn.disabled = true; btn.textContent = "Saving…";
+    try {
+      var r = await fetch("/api/watchman-onboarding", { method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify(d) });
+      if (r.status === 403) { show("unpaid"); return; }
+      if (!r.ok) throw new Error();
+      document.getElementById("settings").textContent = settingsText(d);
+      show("done");
+    } catch (x) {
+      err.textContent = "Couldn't save just now. Check your connection and try again, or skip: your kit is still available.";
+    } finally { btn.disabled = false; btn.textContent = "Save my settings"; }
+  });
+
+  document.getElementById("copy").addEventListener("click", function(){
+    var b = this, t = document.getElementById("settings").textContent;
+    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function(){ b.textContent = "Copied"; setTimeout(function(){ b.textContent = "Copy my settings"; }, 2000); },
+      function(){ var r = document.createRange(); r.selectNodeContents(document.getElementById("settings")); var s = getSelection(); s.removeAllRanges(); s.addRange(r); });
+  });
+})();
+</script>
+</body>
+</html>
