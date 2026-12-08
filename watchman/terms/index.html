@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terms of sale | Watchman by Ophiro</title>
+<meta name="description" content="Terms of sale for Watchman by Ophiro.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!-- DRAFT: written as a starting point, not legal advice. Fill the {{...}} placeholders and have it checked before relying on it. -->
+<style>
+:root{
+  --bg:#f7f7f4; --surface:#ffffff; --surface-2:#f0f0ec;
+  --ink:#0b1d3a; --ink-2:#3b4a63; --ink-3:#5b6880;
+  --line:#e2e2dc; --accent:#1f6a9e; --accent-ink:#ffffff; --accent-soft:#e4eff7;
+  --ok:#2f6b4f; --ok-soft:#e6efe9; --amber:#8a5a00; --amber-soft:#fbf0d9; --focus:#1f5fbf;
+  --radius:12px; --shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.06);
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#121413; --surface:#1a1d1b; --surface-2:#222623;
+    --ink:#eef0ec; --ink-2:#c2c7c2; --ink-3:#9aa09b;
+    --line:#2e332f; --accent:#6cb4e4; --accent-ink:#08172b; --accent-soft:#16283a;
+    --ok:#6fbf93; --ok-soft:#1d2e25; --amber:#f0b54a; --amber-soft:#2e2414; --focus:#8ab4ff;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.3);
+    color-scheme:dark;
+  }
+  :root:not([data-theme="light"]) .logo{filter:brightness(0) invert(1)}
+}
+*{box-sizing:border-box}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:6px}
+a{color:var(--accent)}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px}
+header{border-bottom:1px solid var(--line)}
+header .wrap{height:64px;display:flex;align-items:center}
+.logo{display:block;height:26px;width:auto}
+main{padding:56px 0 80px}
+h1{font-size:clamp(1.8rem,4.5vw,2.6rem);line-height:1.15;letter-spacing:-.02em;margin:0 0 12px}
+h2{font-size:1.15rem;margin:0 0 4px;letter-spacing:-.01em}
+p{margin:0 0 1em}
+.muted{color:var(--ink-2)}
+.small{font-size:.875rem;color:var(--ink-3)}
+.badge{display:inline-flex;align-items:center;gap:8px;font-size:.82rem;font-weight:600;color:var(--ok);background:var(--ok-soft);padding:6px 12px;border-radius:999px;margin-bottom:18px}
+.steps{list-style:none;padding:0;margin:36px 0 0;display:grid;gap:16px}
+.step{display:grid;grid-template-columns:40px 1fr;gap:16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+.step.primary{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),var(--shadow)}
+.num{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-weight:700}
+.step p{color:var(--ink-2);margin:0 0 14px}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-ink);font-weight:600;text-decoration:none;border:0;border-radius:10px;padding:12px 20px;min-height:44px;line-height:20px;transition:filter .15s ease-out}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--accent);box-shadow:inset 0 0 0 1.5px var(--accent)}
+.btn[aria-disabled="true"]{opacity:.45;pointer-events:none}
+.pending{font-size:.8rem;color:var(--amber);margin-left:10px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+.spinner{width:28px;height:28px;border:3px solid var(--line);border-top-color:var(--accent);border-radius:50%;animation:spin .8s linear infinite;margin-bottom:16px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.help{margin-top:40px;padding-top:24px;border-top:1px solid var(--line)}
+
+main{padding:48px 0 80px}
+h1{margin-bottom:8px}
+h2{font-size:1.15rem;margin:36px 0 8px}
+.doc p,.doc li{color:var(--ink-2)}
+.doc ul{padding-left:20px;margin:0 0 1em}
+.doc li{margin-bottom:6px}
+.updated{font-size:.875rem;color:var(--ink-3);margin-bottom:28px}
+.summary{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin:24px 0}
+.summary p{margin:0;color:var(--ink)}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;font-size:.875rem;color:var(--ink-3)}
+footer a{color:var(--ink-2);margin-right:16px}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a href="/watchman"><img class="logo" src="/watchman/ophiro-logo-416.png" alt="Ophiro" width="104" height="26"></a></div></header>
+<main class="wrap doc" id="main">
+<h1>Watchman terms of sale</h1>
+<p class="updated">Last updated: 8 December 2026</p>
+<div class="summary"><p><strong>The short version:</strong> you pay once for a digital kit that you run in your own AI tool. Watchman only reads and recommends; it never changes your campaigns. It can't guarantee results. If it isn't for you, ask for a full refund within 14 days.</p></div>
+
+<h2>1. Who we are</h2>
+<p>Watchman is sold by Ophiro ({{LEGAL_NAME}}, {{REGISTERED_ADDRESS}}). You can contact us at <a href="mailto:{{SUPPORT_EMAIL}}">{{SUPPORT_EMAIL}}</a>. In these terms, "we" means Ophiro and "you" means the person or business buying Watchman.</p>
+
+<h2>2. What you're buying</h2>
+<p>Watchman is a digital kit: agent instructions, recommended monitoring routines, an onboarding and configuration guide, and setup guides for supported AI tools. You set it up and run it in your own AI environment, connected to your own Google Ads account.</p>
+<ul>
+<li>It is not a hosted service. We do not run Watchman for you and we do not access or store your Google Ads data.</li>
+<li>Scheduled monitoring, alerts and multi-account use depend on what your chosen AI tool and connector support. These can change at any time and are outside our control.</li>
+<li>Watchman is an independent product. It is not made, endorsed or sponsored by Google, OpenAI, Anthropic, xAI or any other platform.</li>
+</ul>
+
+<h2>3. Price and payment</h2>
+<p>Watchman costs £17 (UK) or $17 (other markets), paid once. There is no subscription and no ongoing fee from us. {{VAT_STATEMENT}}</p>
+<p>Payments are processed securely by Stripe. We never see or store your full card details.</p>
+<p>You are responsible for any costs charged by your AI tool, connector or other third-party services you choose to use with Watchman.</p>
+
+<h2>4. Getting access</h2>
+<p>You get access straight after payment on your confirmation page, and we email you a link to return to it. If you don't receive it, contact us and we'll resend it.</p>
+
+<h2>5. How you can use it</h2>
+<p>We give you a non-exclusive licence to use Watchman for your own business, and for Google Ads accounts you are authorised to access, including clients' accounts where they have given you permission. You may adapt the instructions for your own use. You may not resell, share publicly or redistribute the kit, or pass it off as your own product.</p>
+
+<h2>6. Your responsibilities</h2>
+<ul>
+<li>Only connect accounts you are authorised to access, and keep your logins and connector permissions secure.</li>
+<li>Follow the terms of Google Ads, your AI tool and any connector you use.</li>
+<li>Review findings before acting on them. Every decision about your campaigns, budgets and agency is yours.</li>
+</ul>
+
+<h2>7. What Watchman does and doesn't promise</h2>
+<ul>
+<li>Watchman is designed for read-only monitoring, analysis and recommendations. It is not designed to change campaigns, budgets, bids or exclusions.</li>
+<li>Its output is produced by AI and depends on the data available through your connector. It can be incomplete or wrong. Some account history may not be available, and no recorded changes does not mean no work was done.</li>
+<li>Findings about account activity, including work done by an agency or freelancer, are prompts for a conversation, not a judgement of anyone's competence.</li>
+<li>We do not guarantee any particular saving, performance improvement, return on ad spend or business result.</li>
+<li>We do not promise future updates to the kit, though we may release some.</li>
+</ul>
+
+<h2>8. Refunds</h2>
+<p>You can ask for a full refund within 14 days of purchase. See our <a href="/watchman/refunds">refund policy</a>. This does not affect your legal rights.</p>
+
+<h2>9. Our liability</h2>
+<p>Nothing in these terms limits liability for death or personal injury caused by negligence, for fraud, or any other liability that cannot legally be limited or excluded.</p>
+<p>Otherwise, we are not responsible for advertising spend, lost profit, lost revenue or business decisions made using Watchman's output, or for problems caused by Google, your AI tool, a connector or other third parties. Our total liability to you for Watchman is limited to the price you paid for it.</p>
+<p>If you buy as a consumer, you also have rights under consumer law, including that digital content must be as described, fit for purpose and of satisfactory quality. These terms do not affect those rights.</p>
+
+<h2>10. Your information</h2>
+<p>We handle your purchase details and any onboarding answers you choose to give us as described in our <a href="/privacy/">privacy notice</a>. Onboarding is optional, and your answers are only used to support you and, if you tick the boxes, to contact you about Ophiro's services.</p>
+
+<h2>11. Changes and governing law</h2>
+<p>We may update these terms. The version shown when you bought applies to your purchase. These terms are governed by the law of England and Wales. If you are a consumer living elsewhere, you keep any protections your local law gives you, and you can bring a claim in your local courts.</p>
+
+</main>
+<footer><div class="wrap"><a href="/watchman">Watchman</a><a href="/watchman/terms">Terms</a><a href="/watchman/refunds">Refund policy</a><a href="/privacy/">Privacy</a></div></footer>
+</body>
+</html>

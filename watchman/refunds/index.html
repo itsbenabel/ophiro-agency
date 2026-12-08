@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Refund policy | Watchman by Ophiro</title>
+<meta name="description" content="Watchman by Ophiro refund policy: 14 days, no questions asked.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!-- DRAFT: written as a starting point, not legal advice. Fill the {{...}} placeholders and have it checked before relying on it. -->
+<style>
+:root{
+  --bg:#f7f7f4; --surface:#ffffff; --surface-2:#f0f0ec;
+  --ink:#0b1d3a; --ink-2:#3b4a63; --ink-3:#5b6880;
+  --line:#e2e2dc; --accent:#1f6a9e; --accent-ink:#ffffff; --accent-soft:#e4eff7;
+  --ok:#2f6b4f; --ok-soft:#e6efe9; --amber:#8a5a00; --amber-soft:#fbf0d9; --focus:#1f5fbf;
+  --radius:12px; --shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.06);
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#121413; --surface:#1a1d1b; --surface-2:#222623;
+    --ink:#eef0ec; --ink-2:#c2c7c2; --ink-3:#9aa09b;
+    --line:#2e332f; --accent:#6cb4e4; --accent-ink:#08172b; --accent-soft:#16283a;
+    --ok:#6fbf93; --ok-soft:#1d2e25; --amber:#f0b54a; --amber-soft:#2e2414; --focus:#8ab4ff;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.3);
+    color-scheme:dark;
+  }
+  :root:not([data-theme="light"]) .logo{filter:brightness(0) invert(1)}
+}
+*{box-sizing:border-box}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:6px}
+a{color:var(--accent)}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px}
+header{border-bottom:1px solid var(--line)}
+header .wrap{height:64px;display:flex;align-items:center}
+.logo{display:block;height:26px;width:auto}
+main{padding:56px 0 80px}
+h1{font-size:clamp(1.8rem,4.5vw,2.6rem);line-height:1.15;letter-spacing:-.02em;margin:0 0 12px}
+h2{font-size:1.15rem;margin:0 0 4px;letter-spacing:-.01em}
+p{margin:0 0 1em}
+.muted{color:var(--ink-2)}
+.small{font-size:.875rem;color:var(--ink-3)}
+.badge{display:inline-flex;align-items:center;gap:8px;font-size:.82rem;font-weight:600;color:var(--ok);background:var(--ok-soft);padding:6px 12px;border-radius:999px;margin-bottom:18px}
+.steps{list-style:none;padding:0;margin:36px 0 0;display:grid;gap:16px}
+.step{display:grid;grid-template-columns:40px 1fr;gap:16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+.step.primary{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),var(--shadow)}
+.num{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-weight:700}
+.step p{color:var(--ink-2);margin:0 0 14px}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-ink);font-weight:600;text-decoration:none;border:0;border-radius:10px;padding:12px 20px;min-height:44px;line-height:20px;transition:filter .15s ease-out}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--accent);box-shadow:inset 0 0 0 1.5px var(--accent)}
+.btn[aria-disabled="true"]{opacity:.45;pointer-events:none}
+.pending{font-size:.8rem;color:var(--amber);margin-left:10px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+.spinner{width:28px;height:28px;border:3px solid var(--line);border-top-color:var(--accent);border-radius:50%;animation:spin .8s linear infinite;margin-bottom:16px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.help{margin-top:40px;padding-top:24px;border-top:1px solid var(--line)}
+
+main{padding:48px 0 80px}
+h1{margin-bottom:8px}
+h2{font-size:1.15rem;margin:36px 0 8px}
+.doc p,.doc li{color:var(--ink-2)}
+.doc ul{padding-left:20px;margin:0 0 1em}
+.doc li{margin-bottom:6px}
+.updated{font-size:.875rem;color:var(--ink-3);margin-bottom:28px}
+.summary{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin:24px 0}
+.summary p{margin:0;color:var(--ink)}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;font-size:.875rem;color:var(--ink-3)}
+footer a{color:var(--ink-2);margin-right:16px}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a href="/watchman"><img class="logo" src="/watchman/ophiro-logo-416.png" alt="Ophiro" width="104" height="26"></a></div></header>
+<main class="wrap doc" id="main">
+<h1>Watchman refund policy</h1>
+<p class="updated">Last updated: 8 December 2026</p>
+<div class="summary"><p><strong>14 days, no questions asked.</strong> If Watchman isn't right for you, email us within 14 days of buying and we'll refund you in full.</p></div>
+
+<h2>How to ask for a refund</h2>
+<p>Email <a href="mailto:{{SUPPORT_EMAIL}}">{{SUPPORT_EMAIL}}</a> from the address you used to buy, within 14 days of your purchase. You don't need to give a reason, though we'd welcome one.</p>
+
+<h2>What happens next</h2>
+<ul>
+<li>We'll refund the full amount you paid to your original payment method, usually within 5 working days of your request.</li>
+<li>Your bank may take a few more days to show it.</li>
+<li>Once refunded, please delete your copy of the kit and stop using it.</li>
+</ul>
+
+<h2>After 14 days</h2>
+<p>We don't normally offer refunds after 14 days. If something isn't working as described, contact us anyway: we'll help you fix it, and if we can't, we'll put it right. This doesn't affect your legal rights, including your rights under consumer law if the kit is faulty or not as described.</p>
+
+<h2>Third-party costs</h2>
+<p>We can only refund what you paid us. Charges from your AI tool, connector or other services aren't covered.</p>
+
+</main>
+<footer><div class="wrap"><a href="/watchman">Watchman</a><a href="/watchman/terms">Terms</a><a href="/watchman/refunds">Refund policy</a><a href="/privacy/">Privacy</a></div></footer>
+</body>
+</html>
