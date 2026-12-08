@@ -1,5 +1,5 @@
 // Shared helpers for the Watchman Stripe functions. Files starting with "_" are not exposed as routes.
-// Env vars (Vercel project): STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, RESEND_API_KEY, NOTIFY_EMAIL, FROM_EMAIL
+// Env vars (Vercel project): STRIPE_SECRET_KEY, STRIPE_PUBLISHABLE_KEY, STRIPE_WEBHOOK_SECRET, RESEND_API_KEY, NOTIFY_EMAIL, FROM_EMAIL
 
 // Local prices, set independently (not currency conversions). Amounts in minor units.
 const PRICES = {

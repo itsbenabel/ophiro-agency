@@ -31,7 +31,6 @@ window.WATCHMAN_CONFIG = {
     GBP: { symbol: "£", amount: "17" },
     USD: { symbol: "$", amount: "17" }
   },
-  stripePublishableKey: "{{STRIPE_PUBLISHABLE_KEY}}", /* pk_test_... or pk_live_...; prices are set in api/_stripe.js */
   defaultCurrency: "auto",              /* "auto" | "GBP" | "USD" */
   showCurrencySelector: true,
   contactUrl: "{{CONTACT_URL}}",
@@ -493,10 +492,10 @@ footer a{color:var(--ink-2)}
   /* Stripe embedded checkout, opened in a panel on this page */
   var dlg = document.getElementById("checkout"), statusEl = document.getElementById("checkout-status");
   var stripeJs = null, embedded = null, embeddedCur = null, opener = null;
-  function loadStripe(){
+  function loadStripe(pk){
     if (stripeJs) return stripeJs;
     stripeJs = new Promise(function(res, rej){
-      var s = document.createElement("script"); s.src = "https://js.stripe.com/v3/"; s.onload = function(){ res(window.Stripe(C.stripePublishableKey)); };
+      var s = document.createElement("script"); s.src = "https://js.stripe.com/v3/"; s.onload = function(){ res(window.Stripe(pk)); };
       s.onerror = function(){ stripeJs = null; rej(new Error("load")); }; document.head.appendChild(s);
     });
     return stripeJs;
@@ -507,19 +506,17 @@ footer a{color:var(--ink-2)}
   dlg.addEventListener("click", function(e){ if (e.target === dlg) closeCheckout(); });
 
   async function openCheckout(){
-    if (!isSet(C.stripePublishableKey)) { toast("Checkout is not configured yet."); return; }
     dlg.showModal(); document.body.style.overflow = "hidden";
     if (embedded && embeddedCur === cur) return;           /* reuse the session already open */
     if (embedded) { embedded.destroy(); embedded = null; }
     statusEl.hidden = false; statusEl.textContent = "Loading secure checkout…";
     try {
-      var stripe = await loadStripe();
       var c = cur;
-      embedded = await stripe.initEmbeddedCheckout({ fetchClientSecret: async function(){
-        var r = await fetch("/api/watchman-checkout", { method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify({currency: c}) });
-        if (!r.ok) throw new Error("session");
-        return (await r.json()).clientSecret;
-      }});
+      var r = await fetch("/api/watchman-checkout", { method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify({currency: c}) });
+      if (!r.ok) throw new Error("session");
+      var d = await r.json();
+      var stripe = await loadStripe(d.publishableKey);
+      embedded = await stripe.initEmbeddedCheckout({ fetchClientSecret: function(){ return Promise.resolve(d.clientSecret); } });
       embeddedCur = c;
       statusEl.hidden = true;
       embedded.mount("#checkout-mount");
