@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Welcome to Watchman | Ophiro</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+/* CONFIGURATION: values wrapped in {{ }} are not set yet. */
+window.WATCHMAN_THANKS = {
+  kitUrl: "{{KIT_DOWNLOAD_URL}}",          /* the agent instructions download */
+  setupGuideUrl: "{{SETUP_GUIDES_URL}}",   /* platform setup guides */
+  onboardingUrl: "/watchman/onboarding",   /* personalisation questionnaire (next build) */
+  supportEmail: "{{SUPPORT_EMAIL}}"
+};
+</script>
+<style>
+:root{
+  --bg:#f7f7f4; --surface:#ffffff; --surface-2:#f0f0ec;
+  --ink:#0b1d3a; --ink-2:#3b4a63; --ink-3:#5b6880;
+  --line:#e2e2dc; --accent:#1f6a9e; --accent-ink:#ffffff; --accent-soft:#e4eff7;
+  --ok:#2f6b4f; --ok-soft:#e6efe9; --amber:#8a5a00; --amber-soft:#fbf0d9; --focus:#1f5fbf;
+  --radius:12px; --shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.06);
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#121413; --surface:#1a1d1b; --surface-2:#222623;
+    --ink:#eef0ec; --ink-2:#c2c7c2; --ink-3:#9aa09b;
+    --line:#2e332f; --accent:#6cb4e4; --accent-ink:#08172b; --accent-soft:#16283a;
+    --ok:#6fbf93; --ok-soft:#1d2e25; --amber:#f0b54a; --amber-soft:#2e2414; --focus:#8ab4ff;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.3);
+    color-scheme:dark;
+  }
+  :root:not([data-theme="light"]) .logo{filter:brightness(0) invert(1)}
+}
+*{box-sizing:border-box}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:6px}
+a{color:var(--accent)}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px}
+header{border-bottom:1px solid var(--line)}
+header .wrap{height:64px;display:flex;align-items:center}
+.logo{display:block;height:26px;width:auto}
+main{padding:56px 0 80px}
+h1{font-size:clamp(1.8rem,4.5vw,2.6rem);line-height:1.15;letter-spacing:-.02em;margin:0 0 12px}
+h2{font-size:1.15rem;margin:0 0 4px;letter-spacing:-.01em}
+p{margin:0 0 1em}
+.muted{color:var(--ink-2)}
+.small{font-size:.875rem;color:var(--ink-3)}
+.badge{display:inline-flex;align-items:center;gap:8px;font-size:.82rem;font-weight:600;color:var(--ok);background:var(--ok-soft);padding:6px 12px;border-radius:999px;margin-bottom:18px}
+.steps{list-style:none;padding:0;margin:36px 0 0;display:grid;gap:16px}
+.step{display:grid;grid-template-columns:40px 1fr;gap:16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+.step.primary{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),var(--shadow)}
+.num{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-weight:700}
+.step p{color:var(--ink-2);margin:0 0 14px}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-ink);font-weight:600;text-decoration:none;border:0;border-radius:10px;padding:12px 20px;min-height:44px;line-height:20px;transition:filter .15s ease-out}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--accent);box-shadow:inset 0 0 0 1.5px var(--accent)}
+.btn[aria-disabled="true"]{opacity:.45;pointer-events:none}
+.pending{font-size:.8rem;color:var(--amber);margin-left:10px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+.spinner{width:28px;height:28px;border:3px solid var(--line);border-top-color:var(--accent);border-radius:50%;animation:spin .8s linear infinite;margin-bottom:16px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.help{margin-top:40px;padding-top:24px;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a href="/watchman"><img class="logo" src="/watchman/ophiro-logo-416.png" alt="Ophiro" width="104" height="26"></a></div></header>
+<main class="wrap" id="main" aria-live="polite">
+
+  <section id="state-loading" class="panel">
+    <div class="spinner" aria-hidden="true"></div>
+    <p>Confirming your payment with Stripe…</p>
+  </section>
+
+  <section id="state-paid" hidden>
+    <span class="badge">Payment confirmed</span>
+    <h1>You're in<span data-name></span>. Let's get Watchman watching.</h1>
+    <p class="muted">We've emailed your access link to <strong data-email>your inbox</strong>, so you can come back to this page any time.</p>
+
+    <ol class="steps">
+      <li class="step primary">
+        <span class="num">1</span>
+        <div>
+          <h2>Personalise Watchman</h2>
+          <p>Tell it your goals, typical cost per lead and which checks you want. About 3 minutes, and it makes every report more relevant. Optional: you can skip it and use the standard kit.</p>
+          <a class="btn" data-onboarding href="#">Personalise my Watchman</a>
+        </div>
+      </li>
+      <li class="step">
+        <span class="num">2</span>
+        <div>
+          <h2>Download your kit</h2>
+          <p>Your agent instructions and recommended monitoring routines. Yours whether or not you personalise.</p>
+          <a class="btn ghost" data-kit href="#">Download the kit</a>
+        </div>
+      </li>
+      <li class="step">
+        <span class="num">3</span>
+        <div>
+          <h2>Plug it into your AI</h2>
+          <p>Follow the step-by-step guide for ChatGPT, Claude, Grok or another AI tool, and connect Google Ads.</p>
+          <a class="btn ghost" data-guide href="#">Open the setup guide</a>
+        </div>
+      </li>
+    </ol>
+
+    <div class="help">
+      <p class="small">Something not working? <span data-support>Reply to your access email and we'll help.</span></p>
+    </div>
+  </section>
+
+  <section id="state-unpaid" class="panel" hidden>
+    <h1>We couldn't confirm this payment</h1>
+    <p class="muted" data-unpaid-msg>This link doesn't match a completed Watchman purchase. If you've just paid, wait a moment and refresh. If you were charged and still see this, reply to your receipt email and we'll sort it out.</p>
+    <p><a class="btn ghost" href="/watchman">Back to Watchman</a></p>
+  </section>
+
+</main>
+<script>
+(function(){
+  var C = window.WATCHMAN_THANKS;
+  var isSet = function(v){ return v && !/^\{\{.*\}\}$/.test(v); };
+  var show = function(id){ ["loading","paid","unpaid"].forEach(function(s){ document.getElementById("state-"+s).hidden = (s !== id); }); };
+  var id = new URLSearchParams(location.search).get("session_id") || "";
+
+  function setLink(sel, url, label){
+    var a = document.querySelector(sel);
+    if (isSet(url)) { a.href = url; return; }
+    a.removeAttribute("href"); a.setAttribute("aria-disabled","true");
+    var n = document.createElement("span"); n.className = "pending"; n.textContent = label; a.after(n);
+  }
+
+  function paid(d){
+    if (d.name) document.querySelector("[data-name]").textContent = ", " + d.name.split(" ")[0];
+    if (d.email) document.querySelector("[data-email]").textContent = d.email;
+    document.querySelector("[data-onboarding]").href = C.onboardingUrl + "?session_id=" + encodeURIComponent(id);
+    setLink("[data-kit]", C.kitUrl, "Kit coming soon");
+    setLink("[data-guide]", C.setupGuideUrl, "Guide coming soon");
+    if (isSet(C.supportEmail)) {
+      var s = document.querySelector("[data-support]");
+      s.innerHTML = 'Email <a href="mailto:' + C.supportEmail + '">' + C.supportEmail + '</a> and we’ll help.';
+    }
+    show("paid");
+    document.title = "Welcome to Watchman | Ophiro";
+  }
+
+  if (!/^cs_(test|live)_/.test(id)) { show("unpaid"); return; }
+
+  var tries = 0;
+  (function check(){
+    fetch("/api/watchman-session?session_id=" + encodeURIComponent(id), {cache: "no-store"})
+      .then(function(r){ return r.json(); })
+      .then(function(d){
+        if (d.paid) return paid(d);
+        if (d.status === "open" && ++tries < 4) return setTimeout(check, 2000); /* payment still settling */
+        show("unpaid");
+      })
+      .catch(function(){
+        if (++tries < 3) return setTimeout(check, 2000);
+        document.querySelector("[data-unpaid-msg]").textContent = "We couldn't reach the payment server. Please refresh in a moment.";
+        show("unpaid");
+      });
+  })();
+})();
+</script>
+</body>
+</html>
