@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Setup guide | Watchman by Ophiro</title>
+<meta name="description" content="How to set up Watchman with Composio and your AI tool.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!-- Setup guide: steps for Composio, Claude and ChatGPT are written from their documented flows; re-test after any platform UI change. -->
+<style>
+:root{
+  --bg:#f7f7f4; --surface:#ffffff; --surface-2:#f0f0ec;
+  --ink:#0b1d3a; --ink-2:#3b4a63; --ink-3:#5b6880;
+  --line:#e2e2dc; --accent:#1f6a9e; --accent-ink:#ffffff; --accent-soft:#e4eff7;
+  --ok:#2f6b4f; --ok-soft:#e6efe9; --amber:#8a5a00; --amber-soft:#fbf0d9; --focus:#1f5fbf;
+  --radius:12px; --shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.06);
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#121413; --surface:#1a1d1b; --surface-2:#222623;
+    --ink:#eef0ec; --ink-2:#c2c7c2; --ink-3:#9aa09b;
+    --line:#2e332f; --accent:#6cb4e4; --accent-ink:#08172b; --accent-soft:#16283a;
+    --ok:#6fbf93; --ok-soft:#1d2e25; --amber:#f0b54a; --amber-soft:#2e2414; --focus:#8ab4ff;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.3);
+    color-scheme:dark;
+  }
+  :root:not([data-theme="light"]) .logo{filter:brightness(0) invert(1)}
+}
+*{box-sizing:border-box}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:6px}
+a{color:var(--accent)}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px}
+header{border-bottom:1px solid var(--line)}
+header .wrap{height:64px;display:flex;align-items:center}
+.logo{display:block;height:26px;width:auto}
+main{padding:56px 0 80px}
+h1{font-size:clamp(1.8rem,4.5vw,2.6rem);line-height:1.15;letter-spacing:-.02em;margin:0 0 12px}
+h2{font-size:1.15rem;margin:0 0 4px;letter-spacing:-.01em}
+p{margin:0 0 1em}
+.muted{color:var(--ink-2)}
+.small{font-size:.875rem;color:var(--ink-3)}
+.badge{display:inline-flex;align-items:center;gap:8px;font-size:.82rem;font-weight:600;color:var(--ok);background:var(--ok-soft);padding:6px 12px;border-radius:999px;margin-bottom:18px}
+.steps{list-style:none;padding:0;margin:36px 0 0;display:grid;gap:16px}
+.step{display:grid;grid-template-columns:40px 1fr;gap:16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+.step.primary{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),var(--shadow)}
+.num{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-weight:700}
+.step p{color:var(--ink-2);margin:0 0 14px}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-ink);font-weight:600;text-decoration:none;border:0;border-radius:10px;padding:12px 20px;min-height:44px;line-height:20px;transition:filter .15s ease-out}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--accent);box-shadow:inset 0 0 0 1.5px var(--accent)}
+.btn[aria-disabled="true"]{opacity:.45;pointer-events:none}
+.pending{font-size:.8rem;color:var(--amber);margin-left:10px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+.spinner{width:28px;height:28px;border:3px solid var(--line);border-top-color:var(--accent);border-radius:50%;animation:spin .8s linear infinite;margin-bottom:16px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.help{margin-top:40px;padding-top:24px;border-top:1px solid var(--line)}
+
+main{padding:48px 0 80px}
+h1{margin-bottom:8px}
+h2{font-size:1.15rem;margin:36px 0 8px}
+.doc p,.doc li{color:var(--ink-2)}
+.doc ul{padding-left:20px;margin:0 0 1em}
+.doc li{margin-bottom:6px}
+.updated{font-size:.875rem;color:var(--ink-3);margin-bottom:28px}
+.summary{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin:24px 0}
+.summary p{margin:0;color:var(--ink)}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;font-size:.875rem;color:var(--ink-3)}
+footer a{color:var(--ink-2);margin-right:16px}
+.step-h{display:flex;align-items:center;gap:12px;margin:44px 0 10px}
+.step-h .num{flex:none}
+.step-h h2{margin:0}
+.tip{background:var(--accent-soft);border-radius:10px;padding:14px 16px;margin:16px 0;color:var(--ink)}
+.warn{background:var(--amber-soft);border-left:3px solid var(--amber);border-radius:8px;padding:14px 16px;margin:16px 0;color:var(--ink)}
+.doc ol{padding-left:22px;margin:0 0 1em}
+.doc ol li{margin-bottom:8px;color:var(--ink-2)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0 0;border-bottom:1px solid var(--line)}
+.tabs button{font:inherit;font-weight:600;background:transparent;border:0;border-bottom:3px solid transparent;padding:10px 14px;min-height:44px;color:var(--ink-3);cursor:pointer}
+.tabs button[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent)}
+.tabpanel{padding-top:16px}
+code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em;background:var(--surface-2);border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+.prompt{display:flex;justify-content:space-between;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0}
+.prompt span{color:var(--ink)}
+.prompt small{color:var(--ink-3);white-space:nowrap}
+table{border-collapse:collapse;width:100%;font-size:.92rem;margin:12px 0}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink-2)}
+th{color:var(--ink-3);font-size:.78rem;text-transform:uppercase;letter-spacing:.05em}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a href="/watchman"><img class="logo" src="/watchman/ophiro-logo-416.png" alt="Ophiro" width="104" height="26"></a></div></header>
+<main class="wrap doc" id="main">
+<h1>Set up Watchman</h1>
+<p class="updated">Five steps. You'll need your Google Ads login and your AI tool open.</p>
+<div class="summary"><p><strong>How it fits together:</strong> your AI tool (Claude, ChatGPT, Grok or another agent) reads your Watchman instructions. <strong>Composio</strong> is the secure bridge that lets it read your Google Ads data. Watchman only reads; it never changes your account.</p></div>
+
+<h2>Before you start</h2>
+<ul>
+<li><strong>Google Ads access</strong> to the account(s) you want watched. Any access level works for reading, including read-only.</li>
+<li><strong>An AI tool that supports Composio or custom connectors (MCP).</strong> For scheduled reports it also needs scheduled tasks. Claude and ChatGPT paid plans support connectors; check your plan if you don't see the options below.</li>
+<li><strong>A free Composio account</strong> at <a href="https://composio.dev" target="_blank" rel="noopener">composio.dev</a>. Composio may charge for heavy use; Watchman's routines are light.</li>
+</ul>
+
+<div class="step-h"><span class="num">1</span><h2>Download your instructions</h2></div>
+<p>Get your Watchman instructions file from your <a data-thanks href="/watchman">confirmation page</a>. If you filled in "Make your Watchman smarter", the file is already built around your answers. It's a plain text file (<code>.md</code>) you can open in any text editor.</p>
+
+<div class="step-h"><span class="num">2</span><h2>Connect Google Ads in Composio</h2></div>
+<ol>
+<li>Sign in to Composio and open the tools or apps list. Search for <strong>Google Ads</strong>.</li>
+<li>Choose <strong>Connect</strong> and sign in with the Google account that has access to your Google Ads. Approve the permissions Google asks for.</li>
+<li>If Composio lets you choose which actions are enabled, <strong>switch on only the read and reporting actions</strong> (for example running reports or queries, listing accounts and campaigns). Leave anything that creates, updates, pauses or removes switched off.</li>
+<li>Copy the connection details Composio gives you for your AI tool. This is usually an <strong>MCP server URL</strong>, or a direct "add to Claude / ChatGPT" option.</li>
+</ol>
+<div class="warn"><strong>Keep the read-only setting.</strong> Your instructions tell Watchman never to make changes, and limiting Composio to read actions makes sure it can't, even by mistake. Treat your Composio URL like a password: anyone with it could read your account data.</div>
+
+<div class="step-h"><span class="num">3</span><h2>Plug Watchman into your AI</h2></div>
+<div class="tabs" role="tablist" aria-label="AI tool">
+<button role="tab" aria-selected="true" aria-controls="t-claude" id="b-claude">Claude</button>
+<button role="tab" aria-selected="false" aria-controls="t-chatgpt" id="b-chatgpt" tabindex="-1">ChatGPT</button>
+<button role="tab" aria-selected="false" aria-controls="t-other" id="b-other" tabindex="-1">Grok and other agents</button>
+</div>
+<div class="tabpanel" role="tabpanel" id="t-claude" aria-labelledby="b-claude">
+<ol>
+<li><strong>Add Composio:</strong> in Claude, go to <strong>Settings → Connectors → Add custom connector</strong>, name it "Google Ads (Composio)" and paste your Composio URL. Sign in if asked.</li>
+<li><strong>Create a Project</strong> called "Watchman".</li>
+<li>Open your instructions file, copy everything below the line, and paste it into the Project's <strong>instructions</strong>.</li>
+<li>Start a chat in the Project, make sure the Composio connector is switched on for it, and go to step 4.</li>
+</ol>
+</div>
+<div class="tabpanel" role="tabpanel" id="t-chatgpt" aria-labelledby="b-chatgpt" hidden>
+<ol>
+<li><strong>Add Composio:</strong> in ChatGPT, go to <strong>Settings → Connectors</strong> (some plans need <strong>Developer mode</strong> switched on under Advanced) and add a custom connector with your Composio URL. Sign in if asked.</li>
+<li><strong>Create a Project</strong> called "Watchman", or a custom GPT if you prefer.</li>
+<li>Open your instructions file, copy everything below the line, and paste it into the Project's <strong>instructions</strong> (or the GPT's Instructions box).</li>
+<li>Start a chat, select the Composio connector, and go to step 4.</li>
+</ol>
+</div>
+<div class="tabpanel" role="tabpanel" id="t-other" aria-labelledby="b-other" hidden>
+<p>Any agent that can use Composio, or connect to an MCP server, can run Watchman.</p>
+<ol>
+<li>In your agent's settings, add the Composio Google Ads connection: either its built-in Composio integration, or as a custom tool or MCP server using your Composio URL.</li>
+<li>Paste everything below the line in your instructions file into the agent's <strong>system prompt</strong>, custom instructions or persona.</li>
+<li>Start a conversation and go to step 4.</li>
+</ol>
+<p class="small">If your agent can't connect to Composio, you can still paste the instructions and upload a Google Ads report export (CSV) for an on-demand check. Scheduled monitoring won't be possible.</p>
+</div>
+
+<div class="step-h"><span class="num">4</span><h2>Run your first check</h2></div>
+<p>Send this message:</p>
+<div class="prompt"><span>Run your first-run checks.</span><small>one time</small></div>
+<p>Watchman will confirm which accounts it can see, check your conversion tracking set-up, tell you how much history it can read, and run a first performance summary. If it says it can't access Google Ads, recheck step 2 and that the connector is switched on in your chat.</p>
+
+<div class="step-h"><span class="num">5</span><h2>Schedule your routines</h2></div>
+<p>If your AI tool supports scheduled tasks, create one task per routine using the messages below. If it doesn't, send them yourself whenever you want a check.</p>
+<table>
+<thead><tr><th>Routine</th><th>Message to schedule</th><th>Suggested</th></tr></thead>
+<tbody>
+<tr><td>Performance summary</td><td><code>Run the performance summary.</code></td><td>Daily, 8am</td></tr>
+<tr><td>Alerts</td><td><code>Run the performance and delivery alerts.</code></td><td>Daily, 8am</td></tr>
+<tr><td>Search term waste</td><td><code>Run the search term waste check.</code></td><td>Every 3 days</td></tr>
+<tr><td>Change history</td><td><code>Run the change history and account activity check.</code></td><td>Weekly, Monday</td></tr>
+<tr><td>Account health</td><td><code>Run the account health check.</code></td><td>Weekly, Monday</td></tr>
+<tr><td>Monthly summary</td><td><code>Run the monthly summary.</code></td><td>1st of the month</td></tr>
+</tbody>
+</table>
+<div class="tip">Scheduled tasks need to run with the Composio connector and your Watchman instructions available. In Claude and ChatGPT, create the scheduled task from inside your Watchman Project so it uses the Project's instructions.</div>
+
+<h2>Something not working?</h2>
+<ul>
+<li><strong>"I can't access Google Ads":</strong> the connector isn't switched on in this chat, or the Composio connection needs re-authorising. Reconnect Google Ads in Composio.</li>
+<li><strong>Wrong account:</strong> tell Watchman which account to use by name or customer ID (the 10-digit number at the top of Google Ads).</li>
+<li><strong>Reports are too long or too frequent:</strong> just tell Watchman, for example "only message me when something needs attention".</li>
+<li>Still stuck? Email <a href="mailto:ben@ophiro.xyz">ben@ophiro.xyz</a>.</li>
+</ul>
+</main>
+<footer><div class="wrap"><a href="/watchman">Watchman</a><a href="/watchman/terms">Terms</a><a href="/watchman/refunds">Refund policy</a><a href="/privacy/">Privacy</a></div></footer>
+<script>
+(function(){
+  var tabs = [].slice.call(document.querySelectorAll('[role="tab"]'));
+  function select(t){ tabs.forEach(function(b){ var on = b === t; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; document.getElementById(b.getAttribute("aria-controls")).hidden = !on; }); t.focus(); }
+  tabs.forEach(function(b, i){
+    b.addEventListener("click", function(){ select(b); });
+    b.addEventListener("keydown", function(e){ if (e.key === "ArrowRight") select(tabs[(i + 1) % tabs.length]); if (e.key === "ArrowLeft") select(tabs[(i - 1 + tabs.length) % tabs.length]); });
+  });
+  var id = new URLSearchParams(location.search).get("session_id");
+  if (id) document.querySelector("[data-thanks]").href = "/watchman/thanks?session_id=" + encodeURIComponent(id);
+})();
+</script>
+</body>
+</html>

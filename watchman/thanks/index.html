@@ -12,8 +12,8 @@
 <script>
 /* CONFIGURATION: values wrapped in {{ }} are not set yet. */
 window.WATCHMAN_THANKS = {
-  kitUrl: "{{KIT_DOWNLOAD_URL}}",          /* the agent instructions download */
-  setupGuideUrl: "{{SETUP_GUIDES_URL}}",   /* platform setup guides */
+  kitApi: "/api/watchman-kit",            /* personalised instructions download */
+  setupGuideUrl: "/watchman/setup",       /* platform setup guide */
   onboardingUrl: "/watchman/onboarding",   /* personalisation questionnaire (next build) */
   supportEmail: "ben@ophiro.xyz"
 };
@@ -59,7 +59,7 @@ p{margin:0 0 1em}
 .step.primary{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),var(--shadow)}
 .num{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-weight:700}
 .step p{color:var(--ink-2);margin:0 0 14px}
-.btn{display:inline-block;background:var(--accent);color:var(--accent-ink);font-weight:600;text-decoration:none;border:0;border-radius:10px;padding:12px 20px;min-height:44px;line-height:20px;transition:filter .15s ease-out}
+.btn{display:inline-block;cursor:pointer;font:inherit;font-weight:600;background:var(--accent);color:var(--accent-ink);font-weight:600;text-decoration:none;border:0;border-radius:10px;padding:12px 20px;min-height:44px;line-height:20px;transition:filter .15s ease-out}
 .btn:hover{filter:brightness(1.08)}
 .btn.ghost{background:transparent;color:var(--accent);box-shadow:inset 0 0 0 1.5px var(--accent)}
 .btn[aria-disabled="true"]{opacity:.45;pointer-events:none}
@@ -96,9 +96,9 @@ p{margin:0 0 1em}
       <li class="step">
         <span class="num">2</span>
         <div>
-          <h2>Download your kit</h2>
-          <p>Your agent instructions and recommended monitoring routines. Yours whether or not you personalise.</p>
-          <a class="btn ghost" data-kit href="#">Download the kit</a>
+          <h2>Download your instructions</h2>
+          <p data-kit-desc>Your Watchman agent instructions with all six monitoring routines. Yours whether or not you personalise.</p>
+          <button class="btn ghost" type="button" data-kit>Download my instructions</button> <span class="pending" data-kit-error role="alert"></span>
         </div>
       </li>
       <li class="step">
@@ -141,8 +141,21 @@ p{margin:0 0 1em}
     if (d.name) { var f = d.name.trim().split(/\s+/)[0]; document.querySelector("[data-name]").textContent = ", " + f.charAt(0).toUpperCase() + f.slice(1).toLowerCase(); }
     if (d.email) document.querySelector("[data-email]").textContent = d.email;
     document.querySelector("[data-onboarding]").href = C.onboardingUrl + "?session_id=" + encodeURIComponent(id);
-    setLink("[data-kit]", C.kitUrl, "Kit coming soon");
-    setLink("[data-guide]", C.setupGuideUrl, "Guide coming soon");
+    var saved = null; try { saved = JSON.parse(localStorage.getItem("watchman_answers_" + id) || "null"); } catch (x) {}
+    if (saved) document.querySelector("[data-kit-desc]").textContent = "Your Watchman agent instructions, built around the answers you gave us.";
+    var kb = document.querySelector("[data-kit]"), ke = document.querySelector("[data-kit-error]");
+    kb.addEventListener("click", async function(){
+      ke.textContent = ""; kb.disabled = true; kb.textContent = "Preparing…";
+      try {
+        var r = await fetch(C.kitApi, { method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify({ session_id: id, answers: saved || {} }) });
+        if (!r.ok) throw new Error();
+        var name = ((r.headers.get("Content-Disposition") || "").match(/filename="([^"]+)"/) || [])[1] || "watchman-instructions.md";
+        var url = URL.createObjectURL(await r.blob()), a = document.createElement("a");
+        a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+      } catch (x) { ke.textContent = "Couldn't prepare the download. Please try again."; }
+      finally { kb.disabled = false; kb.textContent = "Download my instructions"; }
+    });
+    setLink("[data-guide]", C.setupGuideUrl + "?session_id=" + encodeURIComponent(id), "Guide coming soon");
     if (isSet(C.supportEmail)) {
       var s = document.querySelector("[data-support]");
       s.innerHTML = 'Email <a href="mailto:' + C.supportEmail + '">' + C.supportEmail + '</a> and we’ll help.';

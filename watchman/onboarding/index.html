@@ -79,7 +79,6 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-
 .btn{cursor:pointer;font:inherit;font-weight:600}
 .link{color:var(--ink-2)}
 .error{color:#b42318;font-size:.92rem}
-pre{white-space:pre-wrap;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:16px;font-size:.85rem;line-height:1.55;max-height:360px;overflow:auto}
 </style>
 </head>
 <body>
@@ -163,10 +162,14 @@ pre{white-space:pre-wrap;background:var(--surface-2);border:1px solid var(--line
 
 <section id="state-done" hidden>
   <span class="badge">Settings saved</span>
-  <h1>Your Watchman is personalised</h1>
-  <p class="muted">Copy these settings and paste them into your AI tool along with the Watchman instructions. The setup guide shows exactly where.</p>
-  <pre id="settings"></pre>
-  <div class="actions"><button class="btn" type="button" id="copy">Copy my settings</button><a class="btn ghost" data-back href="#">Go to my kit</a></div>
+  <h1>Your Watchman instructions are ready</h1>
+  <p class="muted">We've built your instructions around your answers: your goals, targets, the checks you chose and how you want reports. Download them, then follow the setup guide to plug them into your AI.</p>
+  <div class="actions" style="margin-top:24px">
+    <button class="btn" type="button" id="download">Download my instructions</button>
+    <a class="btn ghost" data-setup href="/watchman/setup">Open the setup guide</a>
+  </div>
+  <p class="error" id="dl-error" role="alert"></p>
+  <p class="small" style="margin-top:28px">Changed your mind about an answer? <a href="#" id="edit">Edit my answers</a> and download again. <a data-back href="#">Back to my kit</a>.</p>
 </section>
 
 <section id="state-unpaid" class="panel" hidden>
@@ -183,6 +186,7 @@ pre{white-space:pre-wrap;background:var(--surface-2);border:1px solid var(--line
   if (!/^cs_(test|live)_/.test(id)) { show("unpaid"); return; }
   var back = "/watchman/thanks?session_id=" + encodeURIComponent(id);
   document.querySelectorAll("[data-back]").forEach(function(a){ a.href = back; });
+  document.querySelectorAll("[data-setup]").forEach(function(a){ a.href = "/watchman/setup?session_id=" + encodeURIComponent(id); });
 
   var form = document.getElementById("onboarding"), btn = document.getElementById("submit"), err = document.getElementById("error");
 
@@ -193,20 +197,38 @@ pre{white-space:pre-wrap;background:var(--surface-2);border:1px solid var(--line
     return d;
   }
 
-  function settingsText(d){
-    var L = ["WATCHMAN SETTINGS (use these alongside the Watchman instructions)", ""];
-    var add = function(k, v){ if (v) L.push(k + ": " + v); };
-    add("Business website", d.website); add("Business type", d.business_type); add("Monthly ad spend", d.spend);
-    add("Primary objective", d.objective); add("Target", d.target); add("Account managed by", d.management);
-    add("Number of accounts", d.accounts); add("AI tool", d.ai_tool);
-    L.push("Checks enabled: " + (d.checks.length ? d.checks.join(", ") : "none selected, use recommended defaults"));
-    add("Report frequency", d.frequency); add("Report delivery", d.delivery);
-    if (d.notes) { L.push(""); L.push("Context: " + d.notes); }
-    L.push(""); L.push("Read-only: never change campaigns, budgets, bids or exclusions. Recommend actions only.");
-    if (d.management === "An agency or freelancer") L.push("An agency manages this account. Report changes neutrally as 'worth reviewing'; do not judge the agency without evidence.");
-    if (!d.consent_review) L.push("Do not suggest Ophiro's professional review unless I ask.");
-    return L.join("\n");
+  var KEY = "watchman_answers_" + id;
+  function saveLocal(d){ try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (x) {} }
+  function loadLocal(){ try { return JSON.parse(localStorage.getItem(KEY) || "null"); } catch (x) { return null; } }
+  var answers = null;
+
+  /* Prefill from a previous visit on this device */
+  (function(){
+    var d = loadLocal(); if (!d) return;
+    Object.keys(d).forEach(function(k){
+      var els = form.querySelectorAll('[name="' + k + '"]');
+      els.forEach(function(el){
+        if (el.type === "checkbox") el.checked = Array.isArray(d[k]) ? d[k].indexOf(el.value) > -1 : !!d[k];
+        else if (el.type === "radio") el.checked = el.value === d[k];
+        else el.value = d[k] || "";
+      });
+    });
+  })();
+
+  async function downloadKit(){
+    var b = document.getElementById("download"), e = document.getElementById("dl-error");
+    e.textContent = ""; b.disabled = true; b.textContent = "Preparing…";
+    try {
+      var r = await fetch("/api/watchman-kit", { method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify({ session_id: id, answers: answers || loadLocal() || {} }) });
+      if (!r.ok) throw new Error();
+      var name = ((r.headers.get("Content-Disposition") || "").match(/filename="([^"]+)"/) || [])[1] || "watchman-instructions.md";
+      var url = URL.createObjectURL(await r.blob()), a = document.createElement("a");
+      a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+    } catch (x) { e.textContent = "Couldn't prepare the download. Please try again."; }
+    finally { b.disabled = false; b.textContent = "Download my instructions"; }
   }
+  document.getElementById("download").addEventListener("click", downloadKit);
+  document.getElementById("edit").addEventListener("click", function(e){ e.preventDefault(); show("form"); });
 
   form.addEventListener("submit", async function(e){
     e.preventDefault(); err.textContent = "";
@@ -215,19 +237,13 @@ pre{white-space:pre-wrap;background:var(--surface-2);border:1px solid var(--line
     try {
       var r = await fetch("/api/watchman-onboarding", { method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify(d) });
       if (r.status === 403) { show("unpaid"); return; }
-      if (!r.ok) throw new Error();
-      document.getElementById("settings").textContent = settingsText(d);
-      show("done");
+      /* Even if emailing the answers fails, the buyer still gets their personalised instructions. */
+      answers = d; saveLocal(d); show("done");
     } catch (x) {
-      err.textContent = "Couldn't save just now. Check your connection and try again, or skip: your kit is still available.";
+      answers = d; saveLocal(d); show("done");
     } finally { btn.disabled = false; btn.textContent = "Save my settings"; }
   });
 
-  document.getElementById("copy").addEventListener("click", function(){
-    var b = this, t = document.getElementById("settings").textContent;
-    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function(){ b.textContent = "Copied"; setTimeout(function(){ b.textContent = "Copy my settings"; }, 2000); },
-      function(){ var r = document.createRange(); r.selectNodeContents(document.getElementById("settings")); var s = getSelection(); s.removeAllRanges(); s.addRange(r); });
-  });
 })();
 </script>
 </body>
