@@ -76,6 +76,7 @@ footer a{color:var(--ink-2);margin-right:16px}
 .step-h{display:flex;align-items:center;gap:12px;margin:44px 0 10px}
 .step-h .num{flex:none}
 .step-h h2{margin:0}
+.doc h3{font-size:1rem;margin:20px 0 8px}
 .tip{background:var(--accent-soft);border-radius:10px;padding:14px 16px;margin:16px 0;color:var(--ink)}
 .warn{background:var(--amber-soft);border-left:3px solid var(--amber);border-radius:8px;padding:14px 16px;margin:16px 0;color:var(--ink)}
 .doc ol{padding-left:22px;margin:0 0 1em}
@@ -98,19 +99,28 @@ th{color:var(--ink-3);font-size:.78rem;text-transform:uppercase;letter-spacing:.
 <main class="wrap doc" id="main">
 <h1>Set up Watchman</h1>
 <p class="updated">Five steps. You'll need your Google Ads login and your AI tool open.</p>
-<div class="summary"><p><strong>How it fits together:</strong> your AI tool (Claude, ChatGPT, Grok or another agent) reads your Watchman instructions. <strong>Composio</strong> is the secure bridge that lets it read your Google Ads data. Watchman only reads; it never changes your account.</p></div>
+<div class="summary"><p><strong>How it fits together:</strong> your AI tool (Claude, ChatGPT, Grok or another agent) reads your Watchman instructions, and a connection to Google Ads lets it read your data. Some AI tools now connect to Google Ads directly; for the rest, <strong>Composio</strong> is the secure bridge. Watchman only reads; it never changes your account.</p></div>
 
 <h2>Before you start</h2>
 <ul>
 <li><strong>Google Ads access</strong> to the account(s) you want watched. Any access level works for reading, including read-only.</li>
-<li><strong>An AI tool that supports Composio or custom connectors (MCP).</strong> For scheduled reports it also needs scheduled tasks. Claude and ChatGPT paid plans support connectors; check your plan if you don't see the options below.</li>
-<li><strong>A free Composio account</strong> at <a href="https://composio.dev" target="_blank" rel="noopener">composio.dev</a>. Composio may charge for heavy use; Watchman's routines are light.</li>
+<li><strong>An AI tool with a built-in Google Ads connection, or one that supports Composio or custom connectors (MCP).</strong> For scheduled reports it also needs scheduled tasks. Claude and ChatGPT paid plans support connectors; check your plan if you don't see the options below.</li>
+<li><strong>Only if your AI tool has no built-in Google Ads connection:</strong> a free Composio account at <a href="https://composio.dev" target="_blank" rel="noopener">composio.dev</a>. Composio may charge for heavy use; Watchman's routines are light.</li>
 </ul>
 
 <div class="step-h"><span class="num">1</span><h2>Download your instructions</h2></div>
 <p>Get your Watchman instructions file from your <a data-thanks href="/watchman">confirmation page</a>. If you filled in "Make your Watchman smarter", the file is already built around your answers. It's a plain text file (<code>.md</code>) you can open in any text editor.</p>
 
-<div class="step-h"><span class="num">2</span><h2>Connect Google Ads in Composio</h2></div>
+<div class="step-h"><span class="num">2</span><h2>Connect Google Ads</h2></div>
+<h3>Option A: your AI tool connects to Google Ads directly</h3>
+<p>Look in your AI tool's settings for <strong>Connectors</strong>, <strong>Integrations</strong> or <strong>Apps</strong>, and check whether Google Ads is listed. Grok and some other agents now offer this.</p>
+<ol>
+<li>Choose <strong>Google Ads</strong> and sign in with the Google account that has access to your ads.</li>
+<li>If you're offered read-only access, or a choice of what the connection can do, pick <strong>read or view only</strong>.</li>
+<li>Skip to step 3. You don't need Composio.</li>
+</ol>
+<div class="warn"><strong>Check what the connection can do.</strong> A built-in connection may be able to make changes as well as read. Watchman's instructions tell it never to, but if you can limit the connection to read-only, do. Alternatively, connect with a Google user that has read-only access to your Google Ads account.</div>
+<h3>Option B: connect through Composio</h3>
 <ol>
 <li>Sign in to Composio and open the tools or apps list. Search for <strong>Google Ads</strong>.</li>
 <li>Choose <strong>Connect</strong> and sign in with the Google account that has access to your Google Ads. Approve the permissions Google asks for.</li>
@@ -142,9 +152,9 @@ th{color:var(--ink-3);font-size:.78rem;text-transform:uppercase;letter-spacing:.
 </ol>
 </div>
 <div class="tabpanel" role="tabpanel" id="t-other" aria-labelledby="b-other" hidden>
-<p>Any agent that can use Composio, or connect to an MCP server, can run Watchman.</p>
+<p>Any agent that connects to Google Ads directly, or can use Composio or an MCP server, can run Watchman.</p>
 <ol>
-<li>In your agent's settings, add the Composio Google Ads connection: either its built-in Composio integration, or as a custom tool or MCP server using your Composio URL.</li>
+<li>Make sure Google Ads is connected: either the agent's own Google Ads connection (step 2, option A), or the Composio connection: either its built-in Composio integration, or as a custom tool or MCP server using your Composio URL.</li>
 <li>Paste everything below the line in your instructions file into the agent's <strong>system prompt</strong>, custom instructions or persona.</li>
 <li>Start a conversation and go to step 4.</li>
 </ol>
