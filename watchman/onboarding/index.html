@@ -139,9 +139,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-
         </div></div>
       <div class="field"><label for="frequency">How often do you want a report?</label>
         <select id="frequency" name="frequency"><option value="Recommended defaults">Recommended defaults (daily summary, weekly deeper checks)</option><option>Daily</option><option>Weekly</option><option>Only when something needs attention</option></select></div>
-      <div class="field"><label for="ai_tool">Which AI tool will you use?</label>
-        <select id="ai_tool" name="ai_tool"><option value="">Choose…</option><option>ChatGPT</option><option>Claude</option><option>Grok</option><option>Other</option><option>Not sure yet</option></select></div>
-      <div class="field"><label for="delivery">Where should reports go?<span class="hint">For example "email", "Slack" or "just in the chat".</span></label><input type="text" id="delivery" name="delivery"></div>
+      <div class="field"><label for="delivery">Where should reports go?<span class="hint">Reports appear in your Grok Bot chat. Add anything else you'd like, such as an email draft.</span></label><input type="text" id="delivery" name="delivery"></div>
       <div class="field"><label for="accounts">How many Google Ads accounts?</label>
         <select id="accounts" name="accounts"><option value="">Choose…</option><option>1</option><option>2 to 5</option><option>6 or more</option></select></div>
       <div class="field"><label for="notes">Anything Watchman should know?<span class="hint">Seasonality, campaigns to ignore, recent changes, how you define a good lead.</span></label><textarea id="notes" name="notes"></textarea></div>
@@ -163,7 +161,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-
 <section id="state-done" hidden>
   <span class="badge">Settings saved</span>
   <h1>Your Watchman instructions are ready</h1>
-  <p class="muted">We've built your instructions around your answers: your goals, targets, the checks you chose and how you want reports. Download them, then follow the setup guide to plug them into your AI.</p>
+  <p class="muted">We've built your instructions around your answers: your goals, targets, the checks you chose and how you want reports. Download them, then follow the setup guide to plug them into Grok Bot.</p>
   <div class="actions" style="margin-top:24px">
     <button class="btn" type="button" id="download">Download my instructions</button>
     <a class="btn ghost" data-setup href="/watchman/setup">Open the setup guide</a>
@@ -192,7 +190,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-
 
   function collect(){
     var fd = new FormData(form), d = { session_id: id, checks: fd.getAll("checks") };
-    ["website","business_type","spend","objective","target","management","frequency","ai_tool","delivery","accounts","notes"].forEach(function(k){ d[k] = (fd.get(k) || "").toString().trim(); });
+    ["website","business_type","spend","objective","target","management","frequency","delivery","accounts","notes"].forEach(function(k){ d[k] = (fd.get(k) || "").toString().trim(); });
     d.consent_marketing = !!fd.get("consent_marketing"); d.consent_review = !!fd.get("consent_review");
     return d;
   }

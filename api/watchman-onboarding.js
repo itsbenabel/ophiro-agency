@@ -16,7 +16,6 @@ const FIELDS = [
   ['checks', 'Checks wanted'],
   ['frequency', 'Report frequency'],
   ['delivery', 'Where reports should go'],
-  ['ai_tool', 'AI tool they will use'],
   ['accounts', 'Number of Google Ads accounts'],
   ['notes', 'Anything else'],
   ['consent_marketing', 'OK to receive Ophiro emails'],
@@ -46,7 +45,7 @@ module.exports = async (req, res) => {
     website: clip(b.website, 300), business_type: clip(b.business_type, 100), spend: clip(b.spend, 100),
     objective: clip(b.objective, 100), target: clip(b.target, 200), management: clip(b.management, 100),
     checks: list(b.checks).join(', '), frequency: clip(b.frequency, 100), delivery: clip(b.delivery, 200),
-    ai_tool: clip(b.ai_tool, 100), accounts: clip(b.accounts, 50), notes: clip(b.notes, 2000),
+    accounts: clip(b.accounts, 50), notes: clip(b.notes, 2000),
     consent_marketing: b.consent_marketing ? 'Yes' : 'No', consent_review: b.consent_review ? 'Yes' : 'No',
   };
   const email = s.customer_details?.email || '';

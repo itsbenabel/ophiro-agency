@@ -24,7 +24,6 @@ function normalise(a = {}) {
     management: clean(a.management, 60),
     checks: checks.length ? checks : ALL_CHECKS.slice(),
     frequency: clean(a.frequency, 80) || 'Recommended defaults',
-    aiTool: clean(a.ai_tool, 40),
     delivery: clean(a.delivery, 120),
     accounts: clean(a.accounts, 20),
     notes: clean(a.notes, 1500),
@@ -79,7 +78,7 @@ function build(answers) {
 
 Watchman by Ophiro. Version 1.0. Generated ${new Date().toISOString().slice(0, 10)}.
 
-> **How to use this file:** paste everything below the line into your AI tool's instructions (for example a Claude Project's instructions, or a ChatGPT project or custom GPT's instructions), connect Google Ads, then ask: "Run the performance summary". The setup guide explains each step.
+> **How to use this file:** connect Google Ads in Grok Bot, create a Bot called Watchman, and paste everything below the line as your first message. Then ask it to save the instructions as a skill called Watchman, and send "Run your first-run checks". The setup guide explains each step. Using another AI agent? Paste the same text into its instructions.
 
 ---
 
@@ -141,7 +140,7 @@ Prioritise findings that affect this goal. Put them first in every report.
   // Routines
   S.push(`## 5. Your routines
 
-The owner has switched these on. Run each one when asked by name, or on schedule if the AI tool supports scheduled tasks. Recommended cadence is shown; the owner can change it.
+The owner has switched these on. Run each one when asked by name, or as a scheduled routine. Scheduled runs follow every rule in these instructions, including read-only. Recommended cadence is shown; the owner can change it.
 `);
   const R = {
     'Performance summary': `### Performance summary (${cad['Performance summary']})
@@ -225,7 +224,7 @@ An agency or freelancer manages this account. You give the owner a second view, 
   }
   S.push(`## ${agency(d) ? 8 : 7}. Keeping track over time
 
-If your tool has memory, project files or persistent notes, keep a short running log of open findings (date found, headline, status). In each report, mention findings that are still unresolved and mark ones that have cleared. If your tool has no memory, say at the start of a report that you can't see past reports, and treat every run as a fresh review.
+Keep a short running log of open findings (date found, headline, status). In each report, mention findings that are still unresolved and mark ones that have cleared. If you can't see earlier findings in a scheduled run, say so at the start of the report and treat it as a fresh review.
 
 ## ${agency(d) ? 9 : 8}. Multiple accounts
 
@@ -244,7 +243,7 @@ When you're first set up, or when the owner says "Run your first-run checks", do
 2. List the conversion actions and which are primary.
 3. Check how much change history and search term data you can retrieve, and how far back.
 4. Run the performance summary.
-5. Tell the owner, in a few lines, what you can and can't see, and suggest which routines to schedule.
+5. Tell the owner, in a few lines, what you can and can't see, and offer to create a scheduled routine for each check in section 5.
 `);
 
   return { filename: d.website ? `watchman-instructions-${d.website.replace(/^https?:\/\//, '').replace(/[^a-z0-9.-]+/gi, '-').slice(0, 40)}.md` : 'watchman-instructions.md', markdown: S.join('\n') };
