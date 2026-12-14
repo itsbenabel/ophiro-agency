@@ -15,6 +15,7 @@ module.exports = async (req, res) => {
     const session = await stripe('POST', 'checkout/sessions', {
       ui_mode: 'embedded',
       mode: 'payment',
+      adaptive_pricing: { enabled: false },
       line_items: [{
         quantity: 1,
         price_data: {
@@ -22,7 +23,7 @@ module.exports = async (req, res) => {
           unit_amount: price.amount,
           product_data: {
             name: 'Watchman by Ophiro',
-            description: 'AI monitoring kit for Google Ads. One-time purchase.',
+            description: 'Google Ads monitoring kit for Grok Bot. One-time purchase.',
           },
         },
       }],
