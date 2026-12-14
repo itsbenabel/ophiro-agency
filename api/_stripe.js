@@ -3,8 +3,8 @@
 
 // Local prices, set independently (not currency conversions). Amounts in minor units.
 const PRICES = {
-  GBP: { currency: 'gbp', amount: 1700, label: '£17' },
-  USD: { currency: 'usd', amount: 1700, label: '$17' },
+  GBP: { currency: 'gbp', amount: 4900, label: '£49' },
+  USD: { currency: 'usd', amount: 4900, label: '$49' },
 };
 const PRODUCT = 'watchman';
 
