@@ -1,0 +1,5 @@
+{
+  "redirects": [
+    { "source": "/watchman/watch", "destination": "/watchman", "permanent": false }
+  ]
+}
