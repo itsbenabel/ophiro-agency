@@ -12,6 +12,9 @@ const FIELDS = [
   ['spend', 'Monthly Google Ads spend'],
   ['objective', 'Primary objective'],
   ['target', 'Target cost per lead / CPA / ROAS'],
+  ['budget', 'Monthly budget cap'],
+  ['brand_terms', 'Brand terms'],
+  ['competitors', 'Competitor searches'],
   ['management', 'Who manages the account'],
   ['checks', 'Checks wanted'],
   ['frequency', 'Report frequency'],
@@ -44,6 +47,7 @@ module.exports = async (req, res) => {
   const d = {
     website: clip(b.website, 300), business_type: clip(b.business_type, 100), spend: clip(b.spend, 100),
     objective: clip(b.objective, 100), target: clip(b.target, 200), management: clip(b.management, 100),
+    budget: clip(b.budget, 100), brand_terms: clip(b.brand_terms, 300), competitors: clip(b.competitors, 100),
     checks: list(b.checks).join(', '), frequency: clip(b.frequency, 100), delivery: clip(b.delivery, 200),
     accounts: clip(b.accounts, 50), notes: clip(b.notes, 2000),
     consent_marketing: b.consent_marketing ? 'Yes' : 'No', consent_review: b.consent_review ? 'Yes' : 'No',

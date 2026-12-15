@@ -117,6 +117,10 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-
           <label><input type="radio" name="objective" value="Less wasted spend">Less wasted spend</label>
         </div></div>
       <div class="field"><label for="target">Target cost per lead, CPA or ROAS<span class="hint">For example "£60 per lead" or "4x ROAS". Leave blank if you don't know.</span></label><input type="text" id="target" name="target"></div>
+      <div class="field"><label for="budget">Monthly budget cap<span class="hint">The most you want to spend in a month, for example "£5,000". Watchman warns you early if you're on course to go over.</span></label><input type="text" id="budget" name="budget" autocomplete="off"></div>
+      <div class="field"><label for="brand_terms">Your brand name and brand searches<span class="hint">For example "Acme Roofing, acme". Helps Watchman tell brand searches from everything else.</span></label><input type="text" id="brand_terms" name="brand_terms" autocomplete="off"></div>
+      <div class="field"><label for="competitors">Ads showing for competitors' names?</label>
+        <select id="competitors" name="competitors"><option value="">Choose…</option><option>Fine, we target competitors</option><option>Flag them for me to review</option><option>We don't want them</option></select></div>
       <div class="field"><span class="q" id="q-mgmt">Who manages the account today?</span>
         <div class="opts" role="radiogroup" aria-labelledby="q-mgmt">
           <label><input type="radio" name="management" value="Me">Me</label>
@@ -190,7 +194,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-
 
   function collect(){
     var fd = new FormData(form), d = { session_id: id, checks: fd.getAll("checks") };
-    ["website","business_type","spend","objective","target","management","frequency","delivery","accounts","notes"].forEach(function(k){ d[k] = (fd.get(k) || "").toString().trim(); });
+    ["website","business_type","spend","objective","target","budget","brand_terms","competitors","management","frequency","delivery","accounts","notes"].forEach(function(k){ d[k] = (fd.get(k) || "").toString().trim(); });
     d.consent_marketing = !!fd.get("consent_marketing"); d.consent_review = !!fd.get("consent_review");
     return d;
   }
