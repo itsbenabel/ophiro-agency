@@ -13,7 +13,7 @@
 /* CONFIGURATION: values wrapped in {{ }} are not set yet. */
 window.WATCHMAN_THANKS = {
   templateUrl: "https://x.ai/bot/SG5_y96nybyYcSi-Tk6XJ",    /* published Grok Bot template link: Share > Create a copy > Publish > Copy link */
-  kitApi: "/api/watchman-kit",            /* instructions file for other AI agents */
+  kitApi: "/api/watchman-kit",            /* instructions file download (not shown on the page for now) */
   setupGuideUrl: "/watchman/setup",       /* platform setup guide */
   onboardingUrl: "/watchman/onboarding",   /* optional head-start questions */
   supportEmail: "ben@ophiro.xyz"
@@ -121,7 +121,6 @@ p{margin:0 0 1em}
         </div>
       </li>
     </ol>
-    <p class="small" style="margin-top:20px">Using a different AI agent, such as Claude Duet, ChatGPT dots or Meta Muse? <a href="#" data-kit>Download the instructions file</a> instead. <span class="pending" data-kit-error role="alert"></span></p>
 
     <div class="help">
       <p class="small">Want a specialist's eyes on your account? <a href="/watchman/review">Book a 1-hour review call with Ben Abel</a> ($99).</p>
@@ -174,7 +173,7 @@ p{margin:0 0 1em}
       }, function(){ var rg = document.createRange(); rg.selectNodeContents(pre); var sel = getSelection(); sel.removeAllRanges(); sel.addRange(rg); });
     });
     var kb = document.querySelector("[data-kit]"), ke = document.querySelector("[data-kit-error]");
-    kb.addEventListener("click", async function(ev){
+    if (kb) kb.addEventListener("click", async function(ev){
       ev.preventDefault(); ke.textContent = "";
       try {
         var r = await fetch(C.kitApi, { method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify({ session_id: id, answers: saved || {} }) });
