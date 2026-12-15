@@ -107,7 +107,21 @@ header .wrap{height:64px;display:flex;align-items:center;justify-content:space-b
 .tile.good{border-color:var(--green);color:var(--green)}
 .tile.bad{border-color:var(--red);color:var(--red)}
 .tile.missed{border-style:dashed;border-color:var(--amber)}
-.timer{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin:14px 0}
+.controls{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;margin-bottom:14px}
+.controls .timer{flex:1 0 100%;margin:0}
+.timer{height:6px;background:var(--line);border-radius:6px;overflow:hidden}
+@media (max-width:900px){
+  .controls{position:sticky;top:64px;z-index:5;background:var(--deep);padding:12px 0;margin:0 0 10px}
+  .score{font-size:2rem}
+  .game{padding:24px 18px}
+  .tile{min-height:72px;font-size:.78rem;padding:10px}
+}
+@media (max-width:760px){
+  .blip{width:44px;height:44px;margin:-22px 0 0 -22px}
+  .blip::before{inset:15px}
+  footer a{display:inline-block;padding:10px 2px}
+  body{padding-bottom:76px}
+}
 .timer i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--sky),var(--amber));transform-origin:left}
 .score{font-family:var(--mono);font-size:2.6rem;font-weight:600;color:var(--sky);line-height:1}
 .verdict{background:rgba(79,163,218,.08);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:16px}
@@ -225,16 +239,16 @@ footer a{color:var(--ink-2)}
           <span class="eyebrow">Mini game</span>
           <h2>Can you out-watch Watchman?</h2>
           <p class="muted">Twelve things happened in an example account overnight. Some are leaking money, some are perfectly fine. You have 20 seconds to flag the leaks. Watchman checks all twelve, every time, without getting tired.</p>
-          <div class="timer" aria-hidden="true"><i id="bar"></i></div>
-          <div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap">
-            <div><div class="score" id="score">0/0</div><span class="small">leaks caught</span></div>
-            <button class="btn" type="button" id="start">Start the shift</button>
-          </div>
-          <div class="verdict" id="verdict" hidden></div>
         </div>
         <div>
+          <div class="controls" id="controls">
+            <div><div class="score" id="score">0/0</div><span class="small">leaks caught</span></div>
+            <button class="btn" type="button" id="start">Start the shift</button>
+            <div class="timer" aria-hidden="true"><i id="bar"></i></div>
+          </div>
           <div class="board" id="board" aria-label="Overnight events"></div>
           <p class="small" style="margin-top:10px">Example events with made-up figures.</p>
+          <div class="verdict" id="verdict" hidden></div>
         </div>
       </div>
     </div>
@@ -437,12 +451,14 @@ footer a{color:var(--ink-2)}
     v.innerHTML = "<strong>Shift over.</strong><p class='muted' style='margin:6px 0 12px'>" + msg + " Watchman checks all of them on a schedule, while you sleep, and tells you which matter most.</p>" +
       "<a class='btn' href='#checkout' data-checkout data-cta='game'>Let Watchman take the night shift ($49)</a>";
     bindCheckout(v.querySelector("[data-checkout]"));
+    if (innerWidth <= 900) v.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "center" });
     $("start").textContent = "Play again"; $("start").disabled = false;
     track("game_end", { found: found, total: totalLeaks });
   }
   $("start").addEventListener("click", function(){
     found = 0; running = true; $("score").textContent = "0/" + totalLeaks; $("verdict").hidden = true;
     render(shuffle(EVENTS), true); this.disabled = true; this.textContent = "On shift…";
+    if (innerWidth <= 900) $("controls").scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
     var bar = $("bar"); bar.style.transition = "none"; bar.style.transform = "scaleX(1)";
     requestAnimationFrame(function(){ requestAnimationFrame(function(){ bar.style.transition = "transform 20s linear"; bar.style.transform = "scaleX(0)"; }); });
     timer = setTimeout(end, 20000);
