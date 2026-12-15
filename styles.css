@@ -188,6 +188,35 @@ p { line-height: 1.7; color: var(--body); }
 /* Calculator */
 
 
+/* Watchman */
+.watchman-section { background: #fff; }
+.watchman-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 72px; align-items: center; }
+.watchman-points { list-style: none; margin: 26px 0; padding: 0; display: grid; gap: 13px; }
+.watchman-points li { display: flex; gap: 12px; align-items: flex-start; color: #33485b; font-size: .88rem; line-height: 1.5; }
+.watchman-points li::before { content: "✓"; flex: none; margin-top: 1px; width: 20px; height: 20px; display: grid; place-items: center; border-radius: 50%; background: var(--soft-blue); color: #206ff3; font-size: .62rem; font-weight: 700; }
+.watchman-note { margin: 18px 0 0; color: #637283; font-size: .76rem; }
+.watchman-panel { background: var(--navy); color: #fff; border-radius: 20px; padding: 30px 32px; box-shadow: 0 30px 80px rgba(7,26,45,.2); }
+.watchman-panel-top { display: flex; justify-content: space-between; align-items: center; font-size: .68rem; color: #8ea4b8; margin-bottom: 24px; }
+.watchman-pill { display: inline-flex; align-items: center; gap: 7px; color: #58d39a; font-weight: 700; letter-spacing: .06em; }
+.watchman-pill i { width: 7px; height: 7px; border-radius: 50%; background: #58d39a; box-shadow: 0 0 8px #58d39a; }
+.watchman-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.watchman-stats > div { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); border-radius: 12px; padding: 14px 10px; text-align: center; }
+.watchman-stats strong { display: block; font-size: 1.3rem; letter-spacing: -.02em; }
+.watchman-stats span { color: #8ea4b8; font-size: .6rem; text-transform: uppercase; letter-spacing: .06em; }
+.watchman-feed { margin: 20px 0 0; padding: 14px 16px; background: rgba(255,255,255,.04); border-left: 2px solid #4fa3da; border-radius: 0 8px 8px 0; color: #c3d3e2; font-size: .78rem; line-height: 1.6; font-style: italic; }
+.watchman-price { margin-top: 20px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.1); display: flex; align-items: baseline; gap: 10px; }
+.watchman-price strong { font-size: 1.6rem; letter-spacing: -.03em; }
+.watchman-price span { color: #8ea4b8; font-size: .72rem; }
+
+@media (max-width: 1020px) {
+  .watchman-grid { grid-template-columns: 1fr; gap: 40px; }
+  .watchman-panel { max-width: 560px; }
+}
+@media (max-width: 760px) {
+  .watchman-panel { padding: 24px 22px; }
+  .watchman-stats { gap: 8px; }
+}
+
 /* FAQ */
 .faq-grid { display: grid; grid-template-columns: .68fr 1.32fr; gap: 100px; align-items: start; }
 .faq-section { background: var(--mist); }
