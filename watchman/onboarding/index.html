@@ -76,6 +76,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-
 .check{display:flex;gap:12px;align-items:flex-start;margin-bottom:14px;cursor:pointer}
 .check input{accent-color:var(--accent);width:20px;height:20px;margin-top:2px;flex:none}
 .actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px}
+#settings{white-space:pre-wrap;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;font-size:.88rem;line-height:1.55;max-height:360px;overflow:auto;margin:20px 0 0}
 .btn{cursor:pointer;font:inherit;font-weight:600}
 .link{color:var(--ink-2)}
 .error{color:#b42318;font-size:.92rem}
@@ -89,7 +90,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-
 <section id="state-form">
   <span class="badge">Optional · about 3 minutes</span>
   <h1>Make your Watchman smarter</h1>
-  <p class="muted">Your answers set what Watchman checks, how it judges your numbers and how it reports. Skip anything you're unsure of. Your kit stays available either way.</p>
+  <p class="muted">Optional. Watchman learns your business from your Google Ads account when you first set it up, then asks you a few questions. Answer them here instead and you'll get a settings message to paste in, so setup is mostly just confirming. Skip anything you're unsure of.</p>
   <p><a class="link" data-back href="#">Skip for now and go to my kit</a></p>
 
   <form id="onboarding" novalidate>
@@ -165,14 +166,15 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-
 
 <section id="state-done" hidden>
   <span class="badge">Settings saved</span>
-  <h1>Your Watchman instructions are ready</h1>
-  <p class="muted">We've built your instructions around your answers: your goals, targets, the checks you chose and how you want reports. Download them, then follow the setup guide to plug them into Grok Bot.</p>
-  <div class="actions" style="margin-top:24px">
-    <button class="btn" type="button" id="download">Download my instructions</button>
-    <a class="btn ghost" data-setup href="/watchman/setup">Open the setup guide</a>
+  <h1>Your settings message is ready</h1>
+  <p class="muted">Once you've added Watchman to Grok Bot and sent "Set me up", paste this into the chat. Watchman will check it against your account and only ask about anything that's missing or doesn't match.</p>
+  <pre id="settings" tabindex="0"></pre>
+  <div class="actions" style="margin-top:16px">
+    <button class="btn" type="button" id="copy">Copy my settings message</button>
+    <a class="btn ghost" data-back href="#">Next: add Watchman to Grok Bot</a>
   </div>
   <p class="error" id="dl-error" role="alert"></p>
-  <p class="small" style="margin-top:28px">Changed your mind about an answer? <a href="#" id="edit">Edit my answers</a> and download again. <a data-back href="#">Back to my kit</a>.</p>
+  <p class="small" style="margin-top:28px">Changed your mind about an answer? <a href="#" id="edit">Edit my answers</a>. Your message is also saved on your confirmation page on this device.</p>
 </section>
 
 <section id="state-unpaid" class="panel" hidden>
@@ -219,20 +221,24 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-
     });
   })();
 
-  async function downloadKit(){
-    var b = document.getElementById("download"), e = document.getElementById("dl-error");
-    e.textContent = ""; b.disabled = true; b.textContent = "Preparing…";
+  async function showSettings(d){
+    var pre = document.getElementById("settings"), e = document.getElementById("dl-error");
+    pre.textContent = "Preparing…"; e.textContent = "";
     try {
-      var r = await fetch("/api/watchman-kit", { method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify({ session_id: id, answers: answers || loadLocal() || {} }) });
+      var r = await fetch("/api/watchman-kit", { method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify({ session_id: id, answers: d, format: "settings" }) });
       if (!r.ok) throw new Error();
-      var name = ((r.headers.get("Content-Disposition") || "").match(/filename="([^"]+)"/) || [])[1] || "watchman-instructions.md";
-      var url = URL.createObjectURL(await r.blob()), a = document.createElement("a");
-      a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
-      if (window.watchmanTrack) window.watchmanTrack("kit_download", { from: "onboarding", personalised: true });
-    } catch (x) { e.textContent = "Couldn't prepare the download. Please try again."; }
-    finally { b.disabled = false; b.textContent = "Download my instructions"; }
+      var t = (await r.json()).settings || "";
+      pre.textContent = t || "You didn't answer any questions, so there's nothing to paste. Watchman will ask you during setup.";
+      try { localStorage.setItem("watchman_settings_" + id, t); } catch (x) {}
+    } catch (x) { pre.textContent = ""; e.textContent = "Couldn't prepare your settings message. Please try again."; }
   }
-  document.getElementById("download").addEventListener("click", downloadKit);
+  document.getElementById("copy").addEventListener("click", function(){
+    var b = this, pre = document.getElementById("settings");
+    (navigator.clipboard ? navigator.clipboard.writeText(pre.textContent) : Promise.reject()).then(function(){
+      b.textContent = "Copied"; setTimeout(function(){ b.textContent = "Copy my settings message"; }, 2000);
+      if (window.watchmanTrack) window.watchmanTrack("settings_copy", { from: "onboarding" });
+    }, function(){ var rg = document.createRange(); rg.selectNodeContents(pre); var sel = getSelection(); sel.removeAllRanges(); sel.addRange(rg); });
+  });
   document.getElementById("edit").addEventListener("click", function(e){ e.preventDefault(); show("form"); });
 
   form.addEventListener("submit", async function(e){
@@ -242,11 +248,11 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-
     try {
       var r = await fetch("/api/watchman-onboarding", { method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify(d) });
       if (r.status === 403) { show("unpaid"); return; }
-      /* Even if emailing the answers fails, the buyer still gets their personalised instructions. */
-      answers = d; saveLocal(d); show("done");
+      /* Even if emailing the answers fails, the buyer still gets their settings message. */
+      answers = d; saveLocal(d); show("done"); showSettings(d);
       if (window.watchmanTrack) window.watchmanTrack("onboarding_complete", { business_type: d.business_type || "not given" });
     } catch (x) {
-      answers = d; saveLocal(d); show("done");
+      answers = d; saveLocal(d); show("done"); showSettings(d);
     } finally { btn.disabled = false; btn.textContent = "Save my settings"; }
   });
 

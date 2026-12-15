@@ -67,11 +67,11 @@ module.exports = async (req, res) => {
         reply_to: NOTIFY_EMAIL || undefined,
         subject: 'Your Watchman access',
         html: `<p>Hi${name ? ' ' + esc(name.split(' ')[0]) : ''},</p>
-<p>Thanks for buying Watchman by Ophiro. Your kit and setup guide are here:</p>
+<p>Thanks for buying Watchman by Ophiro. Add Watchman to Grok Bot and get set up from your page here:</p>
 <p><a href="${esc(link)}">${esc(link)}</a></p>
-<p>Keep this email: the link is how you get back to your kit.</p>
+<p>Keep this email: the link is how you get back to your Watchman page.</p>
 <p>Ben<br>Ophiro</p>`,
-        text: `Thanks for buying Watchman by Ophiro.\n\nYour kit and setup guide: ${link}\n\nKeep this email: the link is how you get back to your kit.\n\nBen, Ophiro`,
+        text: `Thanks for buying Watchman by Ophiro.\n\nAdd Watchman to Grok Bot and get set up: ${link}\n\nKeep this email: the link is how you get back to your Watchman page.\n\nBen, Ophiro`,
       });
     }
     if (RESEND_API_KEY && FROM_EMAIL && NOTIFY_EMAIL) {

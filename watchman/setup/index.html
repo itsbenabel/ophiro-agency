@@ -96,63 +96,67 @@ th{color:var(--ink-3);font-size:.78rem;text-transform:uppercase;letter-spacing:.
 <main class="wrap doc" id="main">
 <h1>Set up Watchman in Grok Bot</h1>
 <p class="updated">Five steps. You'll need Grok Bot and your Google Ads login.</p>
-<div class="summary"><p><strong>How it fits together:</strong> Grok Bot reads your Watchman instructions, connects to your Google Ads account and runs your checks on a schedule. Watchman is designed to read and report only.</p></div>
-<p class="small"><strong>Using a different AI agent?</strong> This guide is for Grok Bot, but the instructions can be adapted to other agents, such as Claude Duet, ChatGPT dots or Meta Muse. The agent needs to be able to connect to Google Ads, and the menus will differ.</p>
+<div class="summary"><p><strong>How it works:</strong> you add your own copy of Watchman to Grok Bot with one click. In your first chat, it reads your Google Ads account, works out your business, checks the details with you and sets up its own scheduled checks. It only ever reads; it never changes your account.</p></div>
 
 <h2>Before you start</h2>
 <ul>
-<li><strong>Grok Bot</strong>, on desktop or mobile. It needs a plan that includes it; check <a href="https://docs.grok.com/x-subscription/pricing" target="_blank" rel="noopener">Grok's pricing page</a> for current plans. The steps below use the desktop app.</li>
-<li><strong>A Google login with access to your Google Ads account.</strong> We recommend one with <strong>read-only</strong> access (see step 2).</li>
+<li><strong>Grok Bot</strong>, on desktop or mobile. It needs a plan that includes it; check <a href="https://docs.grok.com/x-subscription/pricing" target="_blank" rel="noopener">Grok's pricing page</a> for current plans.</li>
+<li><strong>A Google login with access to your Google Ads account.</strong> Read-only access is enough and recommended (see step 2).</li>
 </ul>
 
-<div class="step-h"><span class="num">1</span><h2>Download your instructions</h2></div>
-<p>Get your Watchman instructions file from your <a data-thanks href="/watchman">confirmation page</a>. If you filled in "Make your Watchman smarter", it's already built around your answers. It's a plain text file (<code>.md</code>) you can open in any text editor.</p>
-
-<div class="step-h"><span class="num">2</span><h2>Create your Watchman Bot and connect Google Ads</h2></div>
+<div class="step-h"><span class="num">1</span><h2>Add Watchman to Grok Bot</h2></div>
 <ol>
-<li>Click <strong>+</strong> at the top of the sidebar, name the Bot <strong>Watchman</strong> and choose <strong>Create</strong>.</li>
-<li>In the Bot's chat, send <strong>Connect Google Ads</strong>. You can also add it from <strong>Connect apps</strong> in the sidebar.</li>
-<li>Choose <strong>Authorize</strong> on the card that appears and sign in with the Google login you use for Google Ads. The sign-in screen may mention Cursor, which Grok Bot uses for app sign-ins.</li>
-<li>If Google Ads later shows "Needs auth" or "Disconnected" under <strong>Connect apps</strong>, choose <strong>Authenticate</strong>.</li>
+<li>On your <a data-thanks href="/watchman">confirmation page</a>, click <strong>Add Watchman to Grok Bot</strong>.</li>
+<li>You'll see a preview of Watchman. Click <strong>Add to Grok Bot</strong> and open it in the Grok Bot app if asked.</li>
+<li>Watchman appears in your sidebar. It's your own copy: your chats, settings and data stay on your account.</li>
 </ol>
-<div class="warn"><strong>Read-only is up to the login and the instructions.</strong> The Google Ads connection can do whatever your Google login can do, including making changes. Watchman's instructions forbid every tool that writes, and repeat that rule in every routine. For extra safety, connect with a Google login that has <strong>Read only</strong> access (Google Ads: <strong>Admin → Access and security</strong>). If a read-only login won't connect, use your normal one: the instructions still apply.</div>
 
-<div class="step-h"><span class="num">3</span><h2>Give Watchman its instructions</h2></div>
+<div class="step-h"><span class="num">2</span><h2>Connect Google Ads</h2></div>
 <ol>
-<li>Open your instructions file, copy everything below the line and paste it into the chat as one message.</li>
-<li>Then send this, so it keeps them for every check, including scheduled ones:</li>
+<li>In Watchman's chat, send <strong>Connect Google Ads</strong>. You can also add it from <strong>Connect apps</strong> in the sidebar.</li>
+<li>Choose <strong>Authorize</strong> and sign in with the Google login you use for Google Ads. The sign-in screen may mention Cursor, which Grok Bot uses for app sign-ins.</li>
 </ol>
-<div class="prompt"><span>Save these instructions as a skill called Watchman, and also as a file at watchman/instructions.md on your computer. Follow them in full for every Google Ads check, including scheduled routines.</span></div>
-<p><strong>Add a safety rule (recommended).</strong> In <strong>Settings</strong>, find the <strong>Auto-review</strong> rules, add the rule below and set it to <strong>Ask first</strong>:</p>
-<div class="prompt"><span>Use any Google Ads tool that creates, changes, pauses, removes or applies anything.</span></div>
+<div class="warn"><strong>Read-only is up to the login and Watchman's rules.</strong> The Google Ads connection can do whatever your Google login can do, including making changes. Watchman is built never to use any tool that changes your account. For extra safety, connect with a Google login that has <strong>Read only</strong> access (Google Ads: <strong>Admin → Access and security</strong>). If a read-only login won't connect, use your normal one: Watchman's rules still apply.</div>
 
-<div class="step-h"><span class="num">4</span><h2>Run your first check</h2></div>
-<p>Send:</p>
-<div class="prompt"><span>Run your first-run checks.</span></div>
-<p>Watchman lists the Google Ads accounts it can see and asks which to watch. Pick yours, and if it sits under a manager account (MCC), give it the manager account's 10-digit ID. It then confirms the currency and timezone, lists your conversion actions, sets up its findings log and runs a first performance summary.</p>
-
-<div class="step-h"><span class="num">5</span><h2>Schedule your routines</h2></div>
-<p>Send this to set up every check you chose in one go:</p>
-<div class="prompt"><span>Create a scheduled routine for each check in my Watchman instructions, at the recommended frequency, at 8am. Start each routine's prompt with: "Follow the Watchman skill. Read-only: never call mutate, recommendation_action, experiment_action or upload_conversions."</span></div>
+<div class="step-h"><span class="num">3</span><h2>Send "Set me up"</h2></div>
+<div class="prompt"><span>Set me up</span></div>
+<p>Watchman will:</p>
 <ol>
-<li>Click the Bot's name at the top of the chat. Your routines are on the <strong>Details</strong> tab.</li>
-<li>Open each one and check <strong>When to run</strong>. Use <strong>Edit</strong> to change it.</li>
-<li>Choose <strong>Test</strong> on one routine to see a report now. New routines otherwise wait for their next scheduled time.</li>
-<li>Check your timezone under <strong>Settings → Bot → Timezone</strong>.</li>
+<li>List the Google Ads accounts it can see and ask which to watch. If yours sits under a manager account (MCC), it asks for the manager's 10-digit ID.</li>
+<li>Read the last 90 days and work out your business: what you sell, where, your main conversions, typical spend and cost per lead or ROAS, brand terms and seasons.</li>
+<li>Check what it found with you, then ask only what the data can't tell it, such as your target, budget cap and what a good lead looks like.</li>
+<li>Save it all as your business profile, which every check uses.</li>
 </ol>
-<p>Reports appear in your Watchman Bot's chat. If you'd rather set routines up one at a time, this is the standard schedule:</p>
+<div class="tip"><strong>Answered the questions on our website?</strong> Copy your settings message from your <a data-thanks href="/watchman">confirmation page</a> and paste it into the chat after "Set me up". Watchman checks it against your account and only asks about anything missing.</div>
+
+<div class="step-h"><span class="num">4</span><h2>Approve your scheduled checks</h2></div>
+<p>At the end of the setup chat, Watchman suggests a schedule and asks before creating anything. The recommended set:</p>
 <table>
-<thead><tr><th>Message</th><th>Standard schedule</th></tr></thead>
+<thead><tr><th>Check</th><th>Recommended</th></tr></thead>
 <tbody>
-<tr><td>Run the performance summary.</td><td>Daily</td></tr>
-<tr><td>Run the performance and delivery alerts.</td><td>Daily</td></tr>
-<tr><td>Run the search term waste check.</td><td>Every 3 days</td></tr>
-<tr><td>Run the change history and account activity check.</td><td>Weekly</td></tr>
-<tr><td>Run the account health check.</td><td>Weekly</td></tr>
-<tr><td>Run the monthly summary.</td><td>Monthly</td></tr>
+<tr><td>Performance and delivery alerts (only messages you if something needs attention)</td><td>Daily</td></tr>
+<tr><td>Performance summary</td><td>Weekly</td></tr>
+<tr><td>Search term waste</td><td>Every 3 days</td></tr>
+<tr><td>Change history and account activity</td><td>Weekly</td></tr>
+<tr><td>Account health</td><td>Weekly</td></tr>
+<tr><td>Monthly summary</td><td>Monthly</td></tr>
 </tbody>
 </table>
-<div class="tip"><strong>Keep an eye on usage.</strong> Every run uses some of your Grok plan's weekly allowance, so Watchman batches its queries and stays quiet unless something needs you. If you run low, schedule the checks less often. You can see your usage in Grok's settings.</div>
+<p>To check them, click Watchman's name at the top of the chat: your routines are on the <strong>Details</strong> tab, where you can <strong>Edit</strong>, <strong>Pause</strong> or <strong>Test</strong> each one. Check your timezone under <strong>Settings → Bot → Timezone</strong>.</p>
+<div class="tip"><strong>Keep an eye on usage.</strong> Every run uses some of your Grok plan's weekly allowance, so Watchman batches its queries and stays quiet unless something needs you. If you run low, ask Watchman to check less often.</div>
+
+<div class="step-h"><span class="num">5</span><h2>Add a safety rule (recommended)</h2></div>
+<p>In <strong>Settings</strong>, find the <strong>Auto-review</strong> rules, add this rule and set it to <strong>Ask first</strong>:</p>
+<div class="prompt"><span>Use any Google Ads tool that creates, changes, pauses, removes or applies anything.</span></div>
+
+<h2>Teaching Watchman</h2>
+<p>Watchman gets smarter the more you use it. Reply to any report in plain English and it remembers:</p>
+<ul>
+<li>"That search term is fine, it's one of our services."</li>
+<li>"Ignore the brand campaign."</li>
+<li>"A good lead for us is a booked consultation."</li>
+</ul>
+<p>Send <strong>Update my profile</strong> any time to see and change what it knows about your business.</p>
 
 <h2>Something not working?</h2>
 <ul>
@@ -160,8 +164,8 @@ th{color:var(--ink-3);font-size:.78rem;text-transform:uppercase;letter-spacing:.
 <li><strong>It can't see your account:</strong> check you signed in with the Google login that opens the account in Google Ads. If the account is under a manager account, give Watchman the manager's ID.</li>
 <li><strong>"Your admin needs to review Grok":</strong> your Google Workspace admin has to approve Grok first.</li>
 <li><strong>Google Ads isn't in Connect apps:</strong> you can link it through <a href="https://composio.dev" target="_blank" rel="noopener">Composio</a> instead. Connect Google Ads there with read actions only, then in Grok Bot choose <strong>Connect apps → Add a custom connector → Remote HTTPS</strong> and paste the server URL Composio gives you. Treat that URL like a password.</li>
-<li><strong>Wrong account:</strong> tell Watchman which one to use by name or customer ID (the 10-digit number at the top of Google Ads).</li>
-<li><strong>Reports are too long or too frequent:</strong> just tell it, for example "only message me when something needs attention".</li>
+<li><strong>Reports are too long or too frequent:</strong> just tell Watchman, for example "only message me when something needs attention".</li>
+<li><strong>Using a different AI agent</strong> (Claude Duet, ChatGPT dots, Meta Muse): download the instructions file from your confirmation page, paste it into your agent's instructions, connect Google Ads and send "Set me up". Menus will differ.</li>
 <li>Still stuck? Email <a href="mailto:ben@ophiro.xyz">ben@ophiro.xyz</a>.</li>
 </ul>
 </main>
