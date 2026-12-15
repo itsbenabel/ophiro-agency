@@ -69,6 +69,7 @@ p{margin:0 0 1em}
 @keyframes spin{to{transform:rotate(360deg)}}
 .help{margin-top:40px;padding-top:24px;border-top:1px solid var(--line)}
 </style>
+<script src="/watchman/consent.js"></script>
 </head>
 <body>
 <header><div class="wrap"><a href="/watchman"><img class="logo" src="/watchman/ophiro-logo-416.png" alt="Ophiro" width="104" height="26"></a></div></header>
@@ -122,6 +123,7 @@ p{margin:0 0 1em}
     <p><a class="btn ghost" href="/watchman">Back to Watchman</a></p>
   </section>
 
+<p class="small" style="margin-top:32px"><a href="/privacy/">Privacy</a> · <a href="#" data-cookie-settings>Cookie settings</a></p>
 </main>
 <script>
 (function(){
@@ -152,6 +154,7 @@ p{margin:0 0 1em}
         var name = ((r.headers.get("Content-Disposition") || "").match(/filename="([^"]+)"/) || [])[1] || "watchman-instructions.md";
         var url = URL.createObjectURL(await r.blob()), a = document.createElement("a");
         a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+        if (window.watchmanTrack) window.watchmanTrack("kit_download", { from: "thanks", personalised: !!saved });
       } catch (x) { ke.textContent = "Couldn't prepare the download. Please try again."; }
       finally { kb.disabled = false; kb.textContent = "Download my instructions"; }
     });
@@ -160,6 +163,15 @@ p{margin:0 0 1em}
       var s = document.querySelector("[data-support]");
       s.innerHTML = 'Email <a href="mailto:' + C.supportEmail + '">' + C.supportEmail + '</a> and we’ll help.';
     }
+    var T = function(n, p){ if (window.watchmanTrack) window.watchmanTrack(n, p || {}); };
+    /* Count each live purchase once, on this device. Test-mode purchases are not counted. */
+    var pk = "watchman_purchase_tracked_" + id;
+    if (/^cs_live_/.test(id) && d.amount && !localStorage.getItem(pk)) {
+      T("purchase", { transaction_id: id.slice(-12), value: d.amount, currency: d.currency, items: [{ item_name: "Watchman by Ophiro", price: d.amount, quantity: 1 }] });
+      try { localStorage.setItem(pk, "1"); } catch (x) {}
+    }
+    document.querySelector("[data-onboarding]").addEventListener("click", function(){ T("onboarding_start"); });
+    document.querySelector("[data-guide]").addEventListener("click", function(){ T("setup_guide_open", { from: "thanks" }); });
     show("paid");
     document.title = "Welcome to Watchman | Ophiro";
   }

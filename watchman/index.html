@@ -218,6 +218,7 @@ footer a{color:var(--ink-2)}
   .mobile-cta .btn{width:100%}
 }
 </style>
+<script src="/watchman/consent.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -421,6 +422,7 @@ footer a{color:var(--ink-2)}
       <a href="#" data-link="privacyUrl">Privacy</a>
       <a href="#" data-link="termsUrl">Terms</a>
       <a href="#" data-link="refundUrl">Refund policy</a>
+      <a href="#" data-cookie-settings>Cookie settings</a>
     </nav>
     <p>&copy; <span data-year></span> <span data-brand>Ophiro</span>. <span data-product>Watchman</span> is an independent product and is not affiliated with, endorsed by or sponsored by Google or the makers of Grok. Google Ads is a trademark of Google LLC.</p>
   </div>
@@ -525,7 +527,7 @@ footer a{color:var(--ink-2)}
       embeddedCur = c;
       statusEl.hidden = true;
       embedded.mount("#checkout-mount");
-      track("checkout_start", {currency: c});
+      track("begin_checkout", {currency: c, value: Number(C.prices[c].amount)});
     } catch (err) {
       embedded = null;
       statusEl.textContent = "Checkout could not load. Please check your connection and try again.";

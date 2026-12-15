@@ -13,6 +13,8 @@ module.exports = async (req, res) => {
       paid: true,
       email: s.customer_details?.email || null,
       name: s.customer_details?.name || null,
+      amount: typeof s.amount_total === 'number' ? s.amount_total / 100 : null,
+      currency: s.currency ? s.currency.toUpperCase() : null,
     });
   } catch (e) {
     console.error('session', e.message);

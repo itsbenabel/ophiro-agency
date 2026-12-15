@@ -80,6 +80,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-
 .link{color:var(--ink-2)}
 .error{color:#b42318;font-size:.92rem}
 </style>
+<script src="/watchman/consent.js"></script>
 </head>
 <body>
 <header><div class="wrap"><a href="/watchman"><img class="logo" src="/watchman/ophiro-logo-416.png" alt="Ophiro" width="104" height="26"></a></div></header>
@@ -180,6 +181,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-
   <p><a class="btn ghost" href="/watchman">Back to Watchman</a></p>
 </section>
 
+<p class="small" style="margin-top:32px"><a href="/privacy/">Privacy</a> · <a href="#" data-cookie-settings>Cookie settings</a></p>
 </main>
 <script>
 (function(){
@@ -226,6 +228,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-
       var name = ((r.headers.get("Content-Disposition") || "").match(/filename="([^"]+)"/) || [])[1] || "watchman-instructions.md";
       var url = URL.createObjectURL(await r.blob()), a = document.createElement("a");
       a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+      if (window.watchmanTrack) window.watchmanTrack("kit_download", { from: "onboarding", personalised: true });
     } catch (x) { e.textContent = "Couldn't prepare the download. Please try again."; }
     finally { b.disabled = false; b.textContent = "Download my instructions"; }
   }
@@ -241,6 +244,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-
       if (r.status === 403) { show("unpaid"); return; }
       /* Even if emailing the answers fails, the buyer still gets their personalised instructions. */
       answers = d; saveLocal(d); show("done");
+      if (window.watchmanTrack) window.watchmanTrack("onboarding_complete", { business_type: d.business_type || "not given" });
     } catch (x) {
       answers = d; saveLocal(d); show("done");
     } finally { btn.disabled = false; btn.textContent = "Save my settings"; }
