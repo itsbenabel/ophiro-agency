@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Watchman by Ophiro | Your Google Ads account, on watch</title>
+<meta name="description" content="Watchman watches your Google Ads account through the night and flags what's costing you money. A Grok Bot template, $49 one-time.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script src="/watchman/consent.js"></script>
+<style>
+:root{
+  --night:#060d1a; --deep:#0b1d3a; --panel:#0f2547; --panel-2:#13305b; --line:#1f3c69;
+  --ink:#eaf2fb; --ink-2:#a9bdd6; --ink-3:#7189a8;
+  --sky:#4fa3da; --sky-2:#1f6a9e; --glow:rgba(79,163,218,.35);
+  --amber:#f3b24a; --red:#ff6b6b; --green:#58d39a;
+  --radius:14px; --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--night);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:
+  radial-gradient(1200px 600px at 80% -10%,rgba(31,106,158,.35),transparent 60%),
+  radial-gradient(800px 500px at -10% 30%,rgba(79,163,218,.12),transparent 60%);z-index:-1}
+a{color:var(--sky)}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:6px}
+[hidden]{display:none!important}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+.mono{font-family:var(--mono)}
+.eyebrow{font-family:var(--mono);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--sky)}
+h1{font-size:clamp(2.3rem,6vw,4.2rem);line-height:1.02;letter-spacing:-.035em;margin:14px 0 18px;font-weight:800}
+h1 em{font-style:normal;color:var(--sky);text-shadow:0 0 30px var(--glow)}
+h2{font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.1;letter-spacing:-.025em;margin:10px 0 14px}
+h3{margin:0 0 6px;font-size:1.1rem}
+p{margin:0 0 1em}
+.muted{color:var(--ink-2)}
+.small{font-size:.86rem;color:var(--ink-3)}
+section{padding:90px 0}
+.btn{display:inline-flex;align-items:center;gap:10px;cursor:pointer;font:inherit;font-weight:700;background:var(--sky);color:#04121f;text-decoration:none;border:0;border-radius:12px;padding:14px 22px;min-height:48px;box-shadow:0 0 0 0 var(--glow);transition:transform .15s ease-out,box-shadow .2s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 0 30px 2px var(--glow)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn.ghost:hover{box-shadow:inset 0 0 0 1.5px var(--sky)}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(6,13,26,.75);backdrop-filter:blur(10px);border-bottom:1px solid rgba(31,60,105,.6)}
+header .wrap{height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{height:24px;filter:brightness(0) invert(1)}
+.status-pill{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:.75rem;color:var(--green);border:1px solid rgba(88,211,154,.35);padding:5px 10px;border-radius:999px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
+@media (max-width:640px){.hide-sm{display:none}}
+
+/* hero */
+.hero{padding:60px 0 70px}
+.hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
+@media (max-width:900px){.hero-grid{grid-template-columns:1fr}}
+.hero .lede{font-size:1.15rem;color:var(--ink-2);max-width:34em}
+.hero .actions{display:flex;flex-wrap:wrap;gap:14px;margin:26px 0 14px}
+
+/* console / radar */
+.console{background:linear-gradient(180deg,var(--panel),var(--deep));border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 0 1px rgba(79,163,218,.08) inset}
+.console-top{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:.75rem;color:var(--ink-3);margin-bottom:12px}
+.radar-wrap{position:relative;aspect-ratio:1/1;border-radius:50%;overflow:hidden;background:
+  radial-gradient(circle,rgba(79,163,218,.10) 0 1px,transparent 1px) 0 0/22px 22px,
+  radial-gradient(circle at center,#0d2748 0%,#081629 70%);border:1px solid var(--line)}
+.ring{position:absolute;inset:0;margin:auto;border:1px solid rgba(79,163,218,.22);border-radius:50%}
+.r1{width:33%;height:33%}.r2{width:66%;height:66%}.r3{width:97%;height:97%}
+.cross{position:absolute;background:rgba(79,163,218,.18)}
+.cross.h{left:0;right:0;top:50%;height:1px}.cross.v{top:0;bottom:0;left:50%;width:1px}
+.sweep{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,rgba(79,163,218,.55),rgba(79,163,218,.12) 40deg,transparent 70deg);animation:spin 4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.centre{position:absolute;left:50%;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--sky);box-shadow:0 0 18px var(--sky)}
+.blip{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:0;padding:0;cursor:pointer;background:transparent}
+.blip::before{content:"";position:absolute;inset:9px;border-radius:50%;background:var(--c,var(--amber));box-shadow:0 0 16px var(--c,var(--amber))}
+.blip::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--c,var(--amber));animation:ping 1.4s ease-out infinite}
+@keyframes ping{from{transform:scale(.4);opacity:1}to{transform:scale(1.6);opacity:0}}
+.blip.red{--c:var(--red)}
+.blip.caught{animation:caught .4s forwards}
+@keyframes caught{to{transform:scale(0);opacity:0}}
+.console-foot{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.stat{background:rgba(6,13,26,.5);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.stat b{display:block;font-family:var(--mono);font-size:1.3rem;color:var(--ink)}
+.stat span{font-size:.72rem;color:var(--ink-3);text-transform:uppercase;letter-spacing:.08em}
+.feed{margin-top:12px;font-family:var(--mono);font-size:.78rem;color:var(--ink-2);min-height:3.2em}
+.feed .new{color:var(--amber)}
+
+/* game */
+.game{background:linear-gradient(180deg,var(--panel),var(--deep));border:1px solid var(--line);border-radius:24px;padding:34px}
+.game-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:34px;align-items:start}
+@media (max-width:900px){.game-grid{grid-template-columns:1fr}}
+.board{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media (max-width:520px){.board{grid-template-columns:repeat(3,1fr)}}
+.tile{font:inherit;cursor:pointer;text-align:left;background:rgba(6,13,26,.55);color:var(--ink-2);border:1px solid var(--line);border-radius:12px;padding:12px;min-height:84px;font-size:.8rem;line-height:1.35;transition:border-color .15s,transform .1s}
+.tile:hover{border-color:var(--sky)}
+.tile:active{transform:scale(.97)}
+.tile small{display:block;font-family:var(--mono);color:var(--ink-3);font-size:.7rem;margin-bottom:4px}
+.tile.good{border-color:var(--green);color:var(--green)}
+.tile.bad{border-color:var(--red);color:var(--red)}
+.tile.missed{border-style:dashed;border-color:var(--amber)}
+.timer{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin:14px 0}
+.timer i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--sky),var(--amber));transform-origin:left}
+.score{font-family:var(--mono);font-size:2.6rem;font-weight:600;color:var(--sky);line-height:1}
+.verdict{background:rgba(79,163,218,.08);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:16px}
+
+/* finding card */
+.finding{background:rgba(6,13,26,.6);border:1px solid var(--line);border-left:3px solid var(--amber);border-radius:12px;padding:16px 18px;margin-top:14px}
+.finding.red{border-left-color:var(--red)}
+.finding .k{font-family:var(--mono);font-size:.72rem;color:var(--ink-3);text-transform:uppercase;letter-spacing:.08em}
+.finding p{margin:2px 0 10px;color:var(--ink-2);font-size:.92rem}
+.finding h3{color:var(--ink)}
+
+/* rota */
+.rota{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}
+@media (max-width:900px){.rota{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.rota{grid-template-columns:1fr}}
+.shift{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px;position:relative;overflow:hidden}
+.shift .when{font-family:var(--mono);font-size:.75rem;color:var(--sky);letter-spacing:.06em}
+.shift p{color:var(--ink-2);font-size:.92rem;margin:0}
+.shift::after{content:"";position:absolute;right:-30px;top:-30px;width:90px;height:90px;border-radius:50%;background:radial-gradient(var(--glow),transparent 70%)}
+
+/* rules */
+.rules{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:28px;counter-reset:r}
+@media (max-width:700px){.rules{grid-template-columns:1fr}}
+.rule{display:flex;gap:14px;background:rgba(15,37,71,.6);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.rule::before{counter-increment:r;content:"0" counter(r);font-family:var(--mono);color:var(--sky);font-weight:600}
+.rule p{margin:0;color:var(--ink-2)}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+@media (max-width:800px){.steps{grid-template-columns:1fr}}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.step .n{font-family:var(--mono);font-size:.8rem;color:var(--amber)}
+.step p{color:var(--ink-2);margin:0}
+
+/* price */
+.price-card{max-width:620px;margin:30px auto 0;text-align:center;background:linear-gradient(180deg,var(--panel-2),var(--deep));border:1px solid var(--sky-2);border-radius:24px;padding:40px 30px;box-shadow:0 0 60px rgba(79,163,218,.15)}
+.price{font-size:4rem;font-weight:800;letter-spacing:-.04em;line-height:1}
+.price small{font-size:1rem;font-weight:500;color:var(--ink-3);letter-spacing:0}
+.ticks{list-style:none;padding:0;margin:24px auto;display:grid;gap:8px;text-align:left;max-width:420px}
+.ticks li{display:flex;gap:10px;color:var(--ink-2)}
+.ticks li::before{content:"";flex:0 0 18px;height:18px;margin-top:3px;border-radius:50%;background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='%2304121f' d='M7.6 14.2 3.4 10l1.4-1.4 2.8 2.8 7.6-7.6L16.6 5z'/%3E%3C/svg%3E") center/12px no-repeat}
+
+/* host */
+.host{display:flex;gap:22px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:24px;margin-top:28px}
+.host img{width:88px;height:88px;border-radius:50%;object-fit:cover;border:2px solid var(--sky-2)}
+@media (max-width:560px){.host{flex-direction:column;text-align:center}}
+
+details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:600}
+details p{color:var(--ink-2);margin:10px 0 0}
+
+footer{border-top:1px solid var(--line);padding:30px 0 60px;color:var(--ink-3);font-size:.86rem}
+footer a{color:var(--ink-2)}
+
+/* checkout panel */
+.checkout-backdrop{position:fixed;inset:0;background:rgba(3,8,16,.75);z-index:50;overflow:auto;padding:30px 14px}
+.checkout{position:relative;display:block;margin:0 auto;max-width:560px;width:100%;border:0;border-radius:18px;padding:0;background:#fff;color:#0b1d3a}
+.checkout-head{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid #e2e2dc}
+.checkout-close{font-size:1.6rem;line-height:1;background:none;border:0;cursor:pointer;color:#3b4a63;min-width:44px;min-height:44px}
+.checkout-body{padding:16px 20px 22px;min-height:200px}
+.mobile-cta{position:fixed;left:0;right:0;bottom:0;padding:12px 16px;background:rgba(6,13,26,.92);border-top:1px solid var(--line);z-index:30;transform:translateY(110%);transition:transform .25s}
+.mobile-cta.visible{transform:none}
+.mobile-cta .btn{width:100%;justify-content:center}
+@media (min-width:761px){.mobile-cta{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a href="/watchman/watch" aria-label="Watchman by Ophiro"><img class="logo" src="/watchman/ophiro-logo-416.png" alt="Ophiro" width="96" height="24"></a>
+    <span class="status-pill hide-sm"><span class="dot" aria-hidden="true"></span>WATCHMAN ON DUTY</span>
+    <a class="btn" href="#checkout" data-checkout data-cta="header" style="min-height:40px;padding:9px 16px">Hire Watchman $49</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Google Ads monitoring for Grok Bot</span>
+      <h1>Your ad account never sleeps. <em>Now neither does its guard.</em></h1>
+      <p class="lede">Watchman is an AI night watchman for your Google Ads. It patrols your account on a schedule, spots wasted spend, sudden spikes and quiet changes, and reports back in plain English. It only reads. It never touches a setting.</p>
+      <div class="actions">
+        <a class="btn" href="#checkout" data-checkout data-cta="hero">Hire Watchman for $49</a>
+        <a class="btn ghost" href="#game">Try a night shift</a>
+      </div>
+      <p class="small">One-time purchase. No monthly fees. A Grok Bot plan is needed.</p>
+    </div>
+
+    <div class="console" aria-label="Example radar of a Google Ads account">
+      <div class="console-top"><span>ACCOUNT: EXAMPLE CO.</span><span id="clock">00:00:00</span></div>
+      <div class="radar-wrap" id="radar">
+        <div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div>
+        <div class="cross h"></div><div class="cross v"></div>
+        <div class="sweep" aria-hidden="true"></div>
+        <div class="centre" aria-hidden="true"></div>
+      </div>
+      <div class="console-foot">
+        <div class="stat"><b id="s-scans">0</b><span>Checks run</span></div>
+        <div class="stat"><b id="s-caught">0</b><span>Caught</span></div>
+        <div class="stat"><b id="s-risk">£0</b><span>At risk</span></div>
+      </div>
+      <div class="feed" id="feed" aria-live="polite">Patrolling… click a blip to inspect it.</div>
+      <div id="radar-finding"></div>
+      <p class="small" style="margin:10px 0 0">An example account with made-up figures, to show the kind of thing Watchman flags.</p>
+    </div>
+  </div>
+</section>
+
+<section id="game">
+  <div class="wrap">
+    <div class="game">
+      <div class="game-grid">
+        <div>
+          <span class="eyebrow">Mini game</span>
+          <h2>Can you out-watch Watchman?</h2>
+          <p class="muted">Twelve things happened in an example account overnight. Some are leaking money, some are perfectly fine. You have 20 seconds to flag the leaks. Watchman checks all twelve, every time, without getting tired.</p>
+          <div class="timer" aria-hidden="true"><i id="bar"></i></div>
+          <div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap">
+            <div><div class="score" id="score">0/0</div><span class="small">leaks caught</span></div>
+            <button class="btn" type="button" id="start">Start the shift</button>
+          </div>
+          <div class="verdict" id="verdict" hidden></div>
+        </div>
+        <div>
+          <div class="board" id="board" aria-label="Overnight events"></div>
+          <p class="small" style="margin-top:10px">Example events with made-up figures.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="eyebrow">The shift rota</span>
+    <h2>Who's on watch, and when.</h2>
+    <p class="muted" style="max-width:40em">You pick the schedule in your first chat. This is the recommended rota. Quiet nights stay quiet: Watchman only messages you when something needs you.</p>
+    <div class="rota">
+      <div class="shift"><div class="when">EVERY MORNING</div><h3>Alerts patrol</h3><p>Spend spikes, campaigns that stopped, spend without results, a projected overspend.</p></div>
+      <div class="shift"><div class="when">EVERY 3 DAYS</div><h3>Search term sweep</h3><p>Searches you're paying for that have nothing to do with your business, grouped with suggested negatives.</p></div>
+      <div class="shift"><div class="when">MONDAY MORNING</div><h3>Weekly summary</h3><p>The numbers against your target, what moved and why, in a few lines.</p></div>
+      <div class="shift"><div class="when">WEEKLY</div><h3>Change log check</h3><p>Who changed what, including Google's automatic changes, and anything worth asking about.</p></div>
+      <div class="shift"><div class="when">WEEKLY</div><h3>Health inspection</h3><p>Location settings, broad match, auto-apply recommendations, tracking and disapproved ads.</p></div>
+      <div class="shift"><div class="when">1ST OF THE MONTH</div><h3>Monthly debrief</h3><p>What went well, what's still open and the next steps in priority order.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:20px">
+  <div class="wrap">
+    <span class="eyebrow">Rules of the watch</span>
+    <h2>A guard, not a driver.</h2>
+    <div class="rules">
+      <div class="rule"><p><strong>Read-only, always.</strong> Watchman never changes, pauses or deletes anything. If something needs fixing, it tells you how.</p></div>
+      <div class="rule"><p><strong>No made-up numbers.</strong> It only reports what it actually pulled. If it couldn't read something, it says so.</p></div>
+      <div class="rule"><p><strong>Facts first.</strong> Every flag shows what it saw, the likely cause with a confidence level, and a suggested action.</p></div>
+      <div class="rule"><p><strong>Learns your patch.</strong> Tell it "that search term is fine" and it remembers. It gets sharper every week.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="eyebrow">Hiring takes three steps</span>
+    <h2>Put Watchman on duty.</h2>
+    <div class="steps">
+      <div class="step"><div class="n">STEP 01</div><h3>Add it to Grok Bot</h3><p>After you buy, one click adds your own copy of Watchman.</p></div>
+      <div class="step"><div class="n">STEP 02</div><h3>Say "Set me up"</h3><p>It connects to Google Ads, reads your account and works out your business, then checks the details with you.</p></div>
+      <div class="step"><div class="n">STEP 03</div><h3>It takes the night shift</h3><p>Scheduled checks and alerts in your Grok Bot chat. Reply to any report to teach it.</p></div>
+    </div>
+    <div class="host">
+      <img src="/watchman/ben-abel-280.jpg" alt="Ben Abel" width="88" height="88">
+      <div><strong>Trained on how Ben Abel reviews accounts.</strong><p class="muted" style="margin:4px 0 0">Ben is the founder of Ophiro, with 10+ years running Google Ads across lead generation and ecommerce. Watchman follows the checks he runs on client accounts.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="price" style="padding-top:20px">
+  <div class="wrap">
+    <div class="price-card">
+      <span class="eyebrow">One-time hire</span>
+      <div class="price" style="margin-top:12px">$49 <small>once, no monthly fee</small></div>
+      <ul class="ticks">
+        <li>Your own Watchman, added to Grok Bot in one click</li>
+        <li>Six scheduled checks, set up in your first chat</li>
+        <li>A business profile it builds with you and keeps learning from</li>
+        <li>Step-by-step setup guide</li>
+        <li>14-day refund, no questions asked</li>
+      </ul>
+      <a class="btn" href="#checkout" data-checkout data-cta="price">Hire Watchman for $49</a>
+      <p class="small" style="margin-top:14px">Stripe may show the price in your local currency at checkout.</p>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap" style="max-width:760px">
+    <span class="eyebrow">Questions</span>
+    <h2>Before you hire.</h2>
+    <details><summary>Can it change my ads?</summary><p>No. Watchman is built never to use any tool that changes your account. For extra safety, connect with a Google login that has read-only access.</p></details>
+    <details><summary>Do I need Grok Bot?</summary><p>Yes. Watchman is a Grok Bot template, so you'll need a Grok plan that includes Grok Bot.</p></details>
+    <details><summary>Do I need to know Google Ads?</summary><p>No. Setup is a short chat, and reports are in plain English with suggested next steps.</p></details>
+    <details><summary>What if it's not for me?</summary><p>Email within 14 days for a full refund, no questions asked.</p></details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap" style="display:flex;flex-wrap:wrap;gap:10px 20px;justify-content:space-between">
+    <span>© <span id="year"></span> Ophiro. Watchman by Ophiro.</span>
+    <span><a href="/watchman/terms">Terms</a> · <a href="/watchman/refunds">Refunds</a> · <a href="/privacy/">Privacy</a> · <a href="#" data-cookie-settings>Cookie settings</a> · <a href="mailto:ben@ophiro.xyz">ben@ophiro.xyz</a></span>
+  </div>
+</footer>
+
+<div class="mobile-cta" aria-hidden="true"><a class="btn" href="#checkout" data-checkout data-cta="mobile-sticky" tabindex="-1">Hire Watchman for $49</a></div>
+<div class="checkout-backdrop" id="checkout-backdrop" hidden>
+<dialog class="checkout" id="checkout" aria-labelledby="checkout-title" aria-modal="true">
+  <div class="checkout-head"><strong id="checkout-title">Hire Watchman</strong><button type="button" class="checkout-close" data-close aria-label="Close checkout">&times;</button></div>
+  <div class="checkout-body"><p id="checkout-status">Loading secure checkout…</p><div id="checkout-mount"></div></div>
+</dialog>
+</div>
+
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var $$ = function(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); };
+  var track = function(n, p){ if (typeof window.watchmanTrack === "function") window.watchmanTrack(n, p || {}); };
+  var reduced = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  $("year").textContent = new Date().getFullYear();
+  track("landing_view", { variant: "watch" });
+
+  /* ---------- clock ---------- */
+  setInterval(function(){ $("clock").textContent = new Date().toLocaleTimeString("en-GB"); }, 1000);
+
+  /* ---------- radar ---------- */
+  var FINDINGS = [
+    { t:"Spend spike on Brand campaign", sev:"amber", risk:180, obs:"Yesterday's spend was 2.3 times the usual Tuesday.", cause:"A budget raised from £60 to £140 a day on Monday (High).", act:"Check the increase was intended." },
+    { t:"Searches for jobs eating budget", sev:"red", risk:240, obs:"\"dental nurse jobs\" and 11 similar searches cost £240 in 14 days, no leads.", cause:"Broad match picking up job seekers (High).", act:"Add \"jobs\" and \"careers\" as negative keywords." },
+    { t:"Campaign stopped overnight", sev:"red", risk:310, obs:"Implants campaign had zero impressions yesterday after spending normally.", cause:"Main ad disapproved (High).", act:"Fix the flagged wording and resubmit." },
+    { t:"Ads shown outside your area", sev:"amber", risk:120, obs:"Location setting includes people only interested in your area.", cause:"Google's default setting (High).", act:"Switch to people in or regularly in your locations." },
+    { t:"Conversions dropped, clicks steady", sev:"red", risk:400, obs:"Leads down 70% on last week while clicks held level.", cause:"Possible tracking problem after a site update (Medium).", act:"Test the enquiry form and check the conversion tag." },
+    { t:"Heading over budget", sev:"amber", risk:220, obs:"Month-end spend on track for £3,420 against a £3,000 cap.", cause:"Spend running 14% above plan since the 9th (High).", act:"Lower daily budgets or accept the overspend." },
+    { t:"Auto-apply switched on", sev:"amber", risk:90, obs:"Google is allowed to add keywords to your campaigns automatically.", cause:"Auto-apply recommendations enabled (High).", act:"Review Recommendations, then Auto-apply, in Google Ads." }
+  ];
+  var radar = $("radar"), feed = $("feed"), live = 0, scans = 0, caught = 0, risk = 0, idx = 0;
+  function money(n){ return "£" + n.toLocaleString("en-GB"); }
+  function cardHtml(f){
+    return '<div class="finding ' + (f.sev === "red" ? "red" : "") + '"><h3>' + f.t + '</h3>' +
+      '<div class="k">Observed</div><p>' + f.obs + '</p><div class="k">Likely cause (confidence)</div><p>' + f.cause + '</p>' +
+      '<div class="k">Suggested action</div><p style="margin-bottom:0">' + f.act + '</p></div>';
+  }
+  function spawn(){
+    if (live >= 3) return;
+    var f = FINDINGS[idx++ % FINDINGS.length];
+    var a = Math.random() * Math.PI * 2, r = 18 + Math.random() * 26;
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "blip" + (f.sev === "red" ? " red" : "");
+    b.style.left = (50 + Math.cos(a) * r) + "%"; b.style.top = (50 + Math.sin(a) * r) + "%";
+    b.setAttribute("aria-label", "Inspect: " + f.t);
+    b.addEventListener("click", function(){
+      if (b.classList.contains("caught")) return;
+      b.classList.add("caught"); live--; caught++; risk += f.risk;
+      $("s-caught").textContent = caught; $("s-risk").textContent = money(risk);
+      feed.innerHTML = '<span class="new">&gt; CAUGHT:</span> ' + f.t;
+      $("radar-finding").innerHTML = cardHtml(f);
+      setTimeout(function(){ b.remove(); }, 450);
+      track("radar_catch", {});
+    });
+    radar.appendChild(b); live++;
+    feed.innerHTML = '<span class="new">&gt; NEW SIGNAL:</span> ' + f.t + '. Click to inspect.';
+  }
+  setInterval(function(){ scans++; $("s-scans").textContent = scans; }, 700);
+  spawn(); setInterval(spawn, reduced ? 6000 : 3200);
+
+  /* ---------- game ---------- */
+  var EVENTS = [
+    { time:"23:14", text:"£96 spent on \"free dental check up\" searches", leak:true },
+    { time:"23:40", text:"Brand campaign spent £12, 3 leads", leak:false },
+    { time:"00:05", text:"Implants campaign: 0 impressions since 22:00", leak:true },
+    { time:"00:31", text:"Late conversions recorded for Monday", leak:false },
+    { time:"01:12", text:"Budget raised 180% by an unknown user", leak:true },
+    { time:"01:48", text:"Cost per lead steady at £41 against a £45 target", leak:false },
+    { time:"02:20", text:"Ads showing in a city you don't serve", leak:true },
+    { time:"03:03", text:"Google automatically added 14 broad keywords", leak:true },
+    { time:"03:30", text:"Search impression share up 4%", leak:false },
+    { time:"04:15", text:"Form leads down 80%, clicks unchanged", leak:true },
+    { time:"05:02", text:"Weekend ad schedule ended as planned", leak:false },
+    { time:"05:44", text:"\"dentist near me\" converting at £28 a lead", leak:false }
+  ];
+  var board = $("board"), running = false, timer, found = 0, totalLeaks = EVENTS.filter(function(e){ return e.leak; }).length;
+  function shuffle(a){ a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function render(list, active){
+    board.innerHTML = "";
+    list.forEach(function(e){
+      var t = document.createElement("button"); t.type = "button"; t.className = "tile";
+      t.innerHTML = "<small>" + e.time + "</small>" + e.text; t.disabled = !active;
+      t._e = e;
+      t.addEventListener("click", function(){
+        if (!running || t.classList.contains("good") || t.classList.contains("bad")) return;
+        if (e.leak) { t.classList.add("good"); found++; } else t.classList.add("bad");
+        $("score").textContent = found + "/" + totalLeaks;
+        if (found === totalLeaks) end();
+      });
+      board.appendChild(t);
+    });
+  }
+  render(EVENTS, false);
+  $("score").textContent = "0/" + totalLeaks;
+  function end(){
+    running = false; clearTimeout(timer);
+    var bar = $("bar"); bar.style.transition = "none"; bar.style.transform = "scaleX(0)";
+    $$("#board .tile").forEach(function(t){ t.disabled = true; if (t._e.leak && !t.classList.contains("good")) t.classList.add("missed"); });
+    var v = $("verdict"); v.hidden = false;
+    var msg = found === totalLeaks ? "Sharp eyes. You caught all " + totalLeaks + ". Now picture doing that every night, on every check." :
+      "You caught " + found + " of " + totalLeaks + ". The dashed tiles are the ones that slipped through.";
+    v.innerHTML = "<strong>Shift over.</strong><p class='muted' style='margin:6px 0 12px'>" + msg + " Watchman checks all of them on a schedule, while you sleep, and tells you which matter most.</p>" +
+      "<a class='btn' href='#checkout' data-checkout data-cta='game'>Let Watchman take the night shift ($49)</a>";
+    bindCheckout(v.querySelector("[data-checkout]"));
+    $("start").textContent = "Play again"; $("start").disabled = false;
+    track("game_end", { found: found, total: totalLeaks });
+  }
+  $("start").addEventListener("click", function(){
+    found = 0; running = true; $("score").textContent = "0/" + totalLeaks; $("verdict").hidden = true;
+    render(shuffle(EVENTS), true); this.disabled = true; this.textContent = "On shift…";
+    var bar = $("bar"); bar.style.transition = "none"; bar.style.transform = "scaleX(1)";
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ bar.style.transition = "transform 20s linear"; bar.style.transform = "scaleX(0)"; }); });
+    timer = setTimeout(end, 20000);
+    track("game_start", {});
+  });
+
+  /* ---------- checkout (same as the main Watchman page) ---------- */
+  var dlg = $("checkout"), backdrop = $("checkout-backdrop"), statusEl = $("checkout-status"), stripeJs = null, embedded = null, opener = null;
+  function loadStripe(pk){
+    if (stripeJs) return stripeJs;
+    stripeJs = new Promise(function(res, rej){ var s = document.createElement("script"); s.src = "https://js.stripe.com/v3/"; s.onload = function(){ res(window.Stripe(pk)); }; s.onerror = function(){ stripeJs = null; rej(new Error("load")); }; document.head.appendChild(s); });
+    return stripeJs;
+  }
+  function closeCheckout(){ if (dlg.open) dlg.close(); }
+  dlg.addEventListener("close", function(){ backdrop.hidden = true; document.body.style.overflow = ""; if (opener) opener.focus(); });
+  dlg.querySelector("[data-close]").addEventListener("click", closeCheckout);
+  backdrop.addEventListener("click", function(e){ if (e.target === backdrop) closeCheckout(); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape" && dlg.open) closeCheckout(); });
+  async function openCheckout(){
+    backdrop.hidden = false; dlg.show(); dlg.querySelector("[data-close]").focus(); document.body.style.overflow = "hidden";
+    if (embedded) return;
+    statusEl.hidden = false; statusEl.textContent = "Loading secure checkout…";
+    try {
+      var r = await fetch("/api/watchman-checkout", { method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify({ currency: "USD" }) });
+      if (!r.ok) throw new Error("session");
+      var d = await r.json(), stripe = await loadStripe(d.publishableKey);
+      embedded = await stripe.initEmbeddedCheckout({ fetchClientSecret: function(){ return Promise.resolve(d.clientSecret); } });
+      statusEl.hidden = true; embedded.mount("#checkout-mount");
+      track("begin_checkout", { currency: "USD", value: 49, variant: "watch" });
+    } catch (err) { embedded = null; statusEl.textContent = "Checkout could not load. Please check your connection and try again."; }
+  }
+  function bindCheckout(a){
+    a.setAttribute("role", "button");
+    a.addEventListener("click", function(e){ e.preventDefault(); opener = a; track("cta_click", { location: a.dataset.cta, variant: "watch" }); openCheckout(); });
+  }
+  $$("[data-checkout]").forEach(bindCheckout);
+
+  var sticky = document.querySelector(".mobile-cta"), hero = document.querySelector(".hero");
+  if ("IntersectionObserver" in window) new IntersectionObserver(function(en){ var s = !en[0].isIntersecting; sticky.classList.toggle("visible", s); sticky.setAttribute("aria-hidden", String(!s)); sticky.querySelector("a").tabIndex = s ? 0 : -1; }).observe(hero);
+})();
+</script>
+</body>
+</html>
