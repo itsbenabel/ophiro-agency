@@ -73,3 +73,28 @@ editing.
   create a PR unless explicitly requested.
 - Delete this file (or trim it) once the branch's work is finished and
   merged — it's a scratch working note, not permanent project docs.
+
+## IMPORTANT — this branch is stale and must NOT be merged (2026-12-15)
+This branch was cut from an old snapshot of `main`. Since then `main` has
+diverged completely and is what's actually live at ophiro.xyz (Vercel
+project `ophiro-agency`, team "Ophiro Clients", auto-deploys from `main`).
+
+The current live homepage is a totally different build:
+- Title "Ophiro | One-Man Google Ads Agency by Ben Abel", h1 "Hi, I'm Ben.
+  I'm the whole agency."
+- Nav: Why one person / How it works / About me / FAQs, CTA "Check if you
+  qualify" → `/apply`
+- No journey/outcomes/process/difference sections like this branch's base
+  had — none of that exists on the live site.
+- A whole separate `/watchman` product area, Stripe/Cal.com paid review
+  calls, client logos, etc.
+
+So: every edit on this branch (removing the journey/outcomes/process/
+difference sections, adding the `#calculator` ROI section) was applied to
+content that is **not** what's live. Do not merge or fast-forward `main`
+to this branch — doing so would overwrite the real current site.
+
+User's decision (2026-12-15): leave this branch parked as-is, untouched and
+unmerged. Do not redo the work against current `main` unless asked again.
+If asked to resume simplifying/adding a calculator to the real site later,
+start a **new branch off the current `origin/main`**, not off this one.
