@@ -9,13 +9,13 @@ module.exports = async (req, res) => {
   const body = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {});
   const publishableKey = process.env.STRIPE_PUBLISHABLE_KEY;
   if (!publishableKey || !process.env.STRIPE_SECRET_KEY) return res.status(500).json({ error: 'Checkout not configured' });
-  const price = PRICES[String(body.currency || '').toUpperCase()] || PRICES.GBP;
+  const price = PRICES.USD;
 
   try {
     const session = await stripe('POST', 'checkout/sessions', {
       ui_mode: 'embedded',
       mode: 'payment',
-      adaptive_pricing: { enabled: false },
+      adaptive_pricing: { enabled: true }, // buyers can pay in their local currency
       line_items: [{
         quantity: 1,
         price_data: {

@@ -9,7 +9,7 @@
 <meta property="og:url" content="https://ophiro.xyz/watchman">
 <link rel="canonical" href="https://ophiro.xyz/watchman">
 <meta property="og:title" content="Watchman by Ophiro | Google Ads monitoring for Grok Bot">
-<meta property="og:description" content="Turn Grok Bot into your own Google Ads watchdog. Checks performance, spots potentially wasted spend and shows what has changed in your account. One-time £49.">
+<meta property="og:description" content="Turn Grok Bot into your own Google Ads watchdog. Checks performance, spots potentially wasted spend and shows what has changed in your account. One-time $49.">
 <meta property="og:image" content="https://ophiro.xyz/images/ben-abel-sky.jpg">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -28,11 +28,8 @@ window.WATCHMAN_CONFIG = {
   brandName: "Ophiro",
   founderName: "Ben Abel",
   prices: {
-    GBP: { symbol: "£", amount: "49" },
     USD: { symbol: "$", amount: "49" }
   },
-  defaultCurrency: "auto",              /* "auto" | "GBP" | "USD" */
-  showCurrencySelector: true,
   contactUrl: "mailto:ben@ophiro.xyz",
   privacyUrl: "/privacy/",
   termsUrl: "/watchman/terms",
@@ -99,9 +96,6 @@ footer .logo{height:22px;margin-bottom:16px}
 .btn:active{transform:scale(.98)}
 .btn.sm{padding:12px 16px;min-height:44px;font-size:.92rem}
 
-.currency{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
-.currency button{background:transparent;border:0;padding:0 12px;min-height:44px;font:inherit;font-size:.85rem;color:var(--ink-2);cursor:pointer}
-.currency button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
 
 /* hero */
 .hero{padding:64px 0 72px}
@@ -232,9 +226,6 @@ footer a{color:var(--ink-2)}
       <li><a href="#faq">FAQ</a></li>
     </ul></nav>
     <div style="display:flex;gap:12px;align-items:center">
-      <div class="currency" role="group" aria-label="Currency" data-currency-switch>
-        <button type="button" data-cur="GBP">GBP</button><button type="button" data-cur="USD">USD</button>
-      </div>
       <a class="btn sm" href="#" data-checkout data-cta="header">Get <span data-product>Watchman</span></a>
     </div>
   </div>
@@ -249,7 +240,7 @@ footer a{color:var(--ink-2)}
       <h1>Who watches your Google Ads when you're not watching?</h1>
       <p class="sub">Turn Grok Bot into your own Google Ads watchdog. Automatically check performance, spot potentially wasted spend and find out what has changed in your account, without spending hours inside Google Ads.</p>
       <div class="cta-row">
-        <a class="btn" href="#" data-checkout data-cta="hero">Get <span data-product>Watchman</span> for <span data-price>£49</span></a>
+        <a class="btn" href="#" data-checkout data-cta="hero">Get <span data-product>Watchman</span> for <span data-price>$49</span></a>
       </div>
       <p class="small" style="margin-top:12px">One-time purchase. Step-by-step setup. No technical skills needed. Made for Grok Bot. No ongoing fees.</p>
     </div>
@@ -257,10 +248,10 @@ footer a{color:var(--ink-2)}
     <figure class="report" aria-labelledby="r1cap" style="margin:0">
       <div class="report-head"><strong id="r1cap">Example <span data-product>Watchman</span> report</strong><span class="tag">Illustrative</span></div>
       <dl class="metrics" style="margin:0">
-        <div class="metric"><dt>Spend (last 7 days)</dt><dd><span data-sym>£</span>1,240.00</dd></div>
+        <div class="metric"><dt>Spend (last 7 days)</dt><dd><span data-sym>$</span>1,240.00</dd></div>
         <div class="metric"><dt>Conversions</dt><dd>14</dd></div>
-        <div class="metric"><dt>Cost per conversion</dt><dd><span data-sym>£</span>88.57</dd></div>
-        <div class="metric"><dt>Potentially irrelevant search term spend</dt><dd><span data-sym>£</span>216.00</dd></div>
+        <div class="metric"><dt>Cost per conversion</dt><dd><span data-sym>$</span>88.57</dd></div>
+        <div class="metric"><dt>Potentially irrelevant search term spend</dt><dd><span data-sym>$</span>216.00</dd></div>
       </dl>
       <div class="finding warn"><b>Finding</b>No visible manual campaign changes in 21 days. CPA has increased over the same period. Worth reviewing.</div>
       <div class="finding ok" style="margin-top:0"><b>Suggested action</b>Review targeting and conversion goals with your account manager.</div>
@@ -355,7 +346,7 @@ footer a{color:var(--ink-2)}
 <section id="included" aria-labelledby="offer-h">
   <div class="wrap">
     <div class="offer">
-      <h2 id="offer-h">Your own Google Ads watchdog for <span data-price>£49</span>.</h2>
+      <h2 id="offer-h">Your own Google Ads watchdog for <span data-price>$49</span>.</h2>
       <p class="small">One-time payment.</p>
       <ul class="included">
         <li><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M7.6 14.2 3.4 10l1.4-1.4 2.8 2.8 7.6-7.6L16.6 5z"/></svg>Plug-and-play instructions for Grok Bot</li>
@@ -365,7 +356,7 @@ footer a{color:var(--ink-2)}
         <li><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M7.6 14.2 3.4 10l1.4-1.4 2.8 2.8 7.6-7.6L16.6 5z"/></svg>Scheduled monitoring and on-demand checks</li>
         <li><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M7.6 14.2 3.4 10l1.4-1.4 2.8 2.8 7.6-7.6L16.6 5z"/></svg>Configure multiple accounts, subject to access and platform limits</li>
       </ul>
-      <a class="btn" href="#" data-checkout data-cta="offer">Get <span data-product>Watchman</span> for <span data-price>£49</span></a>
+      <a class="btn" href="#" data-checkout data-cta="offer">Get <span data-product>Watchman</span> for <span data-price>$49</span></a>
       <p class="small" style="margin-top:12px">Pay once for the kit. Third-party fees may apply. No automatic changes to your campaigns.</p>
     </div>
   </div>
@@ -407,7 +398,7 @@ footer a{color:var(--ink-2)}
   <div class="wrap">
     <h2 id="final-h" style="max-width:18em;margin-inline:auto">Your advertising budget deserves a second pair of eyes.</h2>
     <div class="cta-row" style="justify-content:center">
-      <a class="btn" href="#" data-checkout data-cta="final">Get <span data-product>Watchman</span> for <span data-price>£49</span></a>
+      <a class="btn" href="#" data-checkout data-cta="final">Get <span data-product>Watchman</span> for <span data-price>$49</span></a>
     </div>
     <p class="small" style="margin-top:12px">One-time purchase. Third-party fees may apply.</p>
   </div>
@@ -428,7 +419,7 @@ footer a{color:var(--ink-2)}
   </div>
 </footer>
 
-<div class="mobile-cta" aria-hidden="true"><a class="btn" href="#" data-checkout data-cta="mobile-sticky" tabindex="-1">Get <span data-product>Watchman</span> for <span data-price>£49</span></a></div>
+<div class="mobile-cta" aria-hidden="true"><a class="btn" href="#" data-checkout data-cta="mobile-sticky" tabindex="-1">Get <span data-product>Watchman</span> for <span data-price>$49</span></a></div>
 <div class="checkout-backdrop" id="checkout-backdrop" hidden>
 <dialog class="checkout" id="checkout" aria-labelledby="checkout-title" aria-modal="true">
   <div class="checkout-head"><strong id="checkout-title">Get <span data-product>Watchman</span></strong><button type="button" class="checkout-close" data-close aria-label="Close checkout">&times;</button></div>
@@ -451,29 +442,9 @@ footer a{color:var(--ink-2)}
   setText("[data-year]", new Date().getFullYear());
   document.title = C.productName + " " + C.productDescriptor + " | Google Ads monitoring for Grok Bot";
 
-  /* currency: one per session, explicit selector overrides */
-  function detect(){
-    var lang = (navigator.language || "").toLowerCase();
-    var tz = "";
-    try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch(e){}
-    return (lang === "en-gb" || tz === "Europe/London") ? "GBP" : "USD";
-  }
-  var cur = C.defaultCurrency !== "auto" ? C.defaultCurrency : null;
-  try { cur = sessionStorage.getItem("wm_currency") || cur; } catch(e){}
-  if (!C.prices[cur]) cur = detect();
-
-  function applyCurrency(c){
-    cur = c;
-    try { sessionStorage.setItem("wm_currency", c); } catch(e){}
-    var p = C.prices[c];
-    setText("[data-price]", p.symbol + p.amount);
-    setText("[data-sym]", p.symbol);
-    $$("[data-cur]").forEach(function(b){ b.setAttribute("aria-pressed", String(b.dataset.cur === c)); });
-    $$("[data-checkout]").forEach(function(a){ a.href = "#checkout"; a.setAttribute("role","button"); });
-  }
-  if (!C.showCurrencySelector) $$("[data-currency-switch]").forEach(function(e){ e.hidden = true; });
-  $$("[data-cur]").forEach(function(b){ b.addEventListener("click", function(){ applyCurrency(b.dataset.cur); track("currency_change", {currency: b.dataset.cur}); }); });
-  applyCurrency(cur);
+  /* One price on the page. Stripe's checkout can show it converted to the buyer's local currency. */
+  var cur = "USD";
+  $$("[data-checkout]").forEach(function(a){ a.href = "#checkout"; a.setAttribute("role","button"); });
 
   /* links */
   $$("[data-link]").forEach(function(a){

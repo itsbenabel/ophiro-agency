@@ -1,9 +1,8 @@
 // Shared helpers for the Watchman Stripe functions. Files starting with "_" are not exposed as routes.
 // Env vars (Vercel project): STRIPE_SECRET_KEY, STRIPE_PUBLISHABLE_KEY, STRIPE_WEBHOOK_SECRET, RESEND_API_KEY, NOTIFY_EMAIL, FROM_EMAIL
 
-// Local prices, set independently (not currency conversions). Amounts in minor units.
+// One price in US dollars, in cents. Stripe's Adaptive Pricing shows it in the buyer's local currency at checkout.
 const PRICES = {
-  GBP: { currency: 'gbp', amount: 4900, label: '£49' },
   USD: { currency: 'usd', amount: 4900, label: '$49' },
 };
 const PRODUCT = 'watchman';
