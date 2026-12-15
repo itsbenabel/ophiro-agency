@@ -3,7 +3,7 @@
 const { stripe } = require('./_stripe');
 
 function bookingLink(s) {
-  const base = process.env.REVIEW_CAL_URL;
+  const base = process.env.REVIEW_CAL_URL || 'https://cal.com/ben-abel-x1uqrg/fv';
   if (!base) return null;
   const u = new URL(base);
   if (s.customer_details?.name) u.searchParams.set('name', s.customer_details.name);

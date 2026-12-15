@@ -14,7 +14,7 @@ How it works: the buyer pays $99 on the page. Only after Stripe confirms payment
    - turn on **Hidden** (Advanced tab) so it isn't listed on your public cal.com page;
    - optionally add a long-text booking question "What would you like help with?";
    - Google Meet or Cal Video as the location.
-2. **In Vercel**, add an environment variable `REVIEW_CAL_URL` set to that event's link (for example `https://cal.com/yourname/google-ads-review`), then redeploy. Until then, paid buyers see "Ben will email you within one working day".
+2. Done: your cal.com link (https://cal.com/ben-abel-x1uqrg/fv) is built in. To change it, set `REVIEW_CAL_URL` in Vercel.
 3. **Test:** pay once, check the link appears and the booking works, then refund in Stripe.
 
 ## Limits to know
