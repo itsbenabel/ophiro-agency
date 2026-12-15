@@ -96,7 +96,6 @@ p { line-height: 1.7; color: var(--body); }
 @keyframes logo-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 .logo-item { height: 30px; width: auto; max-width: 140px; object-fit: contain; filter: grayscale(1); opacity: .5; transition: filter .2s ease, opacity .2s ease; flex-shrink: 0; margin-right: 56px; }
 .logo-item:hover { filter: grayscale(0); opacity: 1; }
-.logo-telekom { height: 26px; }
 .logo-lerwick { height: 52px; }
 .logo-acahealth { height: 44px; }
 .logo-chiro { height: 24px; }
