@@ -3,7 +3,6 @@
 // event checkout.session.completed. Put its signing secret in STRIPE_WEBHOOK_SECRET.
 const crypto = require('crypto');
 const { isPaidWatchman, siteOrigin } = require('./_stripe');
-const gcal = require('./_gcal');
 
 const esc = (v) => String(v ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -40,29 +39,25 @@ async function send(payload) {
   if (!r.ok) throw new Error(`Resend ${r.status}`);
 }
 
-// Review call: on payment, confirm the calendar booking (Google emails the invite with the Meet link) and tell Ben.
-// On an expired checkout, release the hold. Needs checkout.session.expired added to the webhook's events.
-async function reviewCall(event, s, res) {
+// Review call: on payment, email the buyer their private booking page and tell Ben.
+async function reviewCall(event, s, req, res) {
   const { FROM_EMAIL, NOTIFY_EMAIL, RESEND_API_KEY } = process.env;
+  if (event.type !== 'checkout.session.completed' || s.payment_status !== 'paid') return res.status(200).json({ ignored: true });
+  const email = s.customer_details?.email, name = s.customer_details?.name || '';
+  const link = `${siteOrigin(req)}/watchman/review?session_id=${s.id}`;
   try {
-    if (event.type === 'checkout.session.expired') { if (gcal.configured()) await gcal.releaseHold(s.id); return res.status(200).json({ released: true }); }
-    if (event.type !== 'checkout.session.completed' || s.payment_status !== 'paid') return res.status(200).json({ ignored: true });
-    const email = s.customer_details?.email, name = s.metadata.name || s.customer_details?.name || '';
-    let ok = false;
-    if (gcal.configured()) { await gcal.confirmBooking({ sessionId: s.id, startIso: s.metadata.start, name, email, notes: s.metadata.notes }); ok = true; }
-    const when = new Date(s.metadata.start).toLocaleString('en-GB', { timeZone: 'Europe/London', dateStyle: 'full', timeStyle: 'short' }) + ' UK time';
     if (RESEND_API_KEY && FROM_EMAIL && email) {
-      await send({ from: FROM_EMAIL, to: [email], reply_to: NOTIFY_EMAIL || undefined, subject: 'Your Google Ads review call with Ben Abel',
-        text: `Hi${name ? ' ' + name.split(' ')[0] : ''},\n\nYou're booked in for a 1-hour Google Ads review call with me, Ben Abel, on ${when}.\n\nA calendar invite with the Google Meet link is on its way from Google. If you use Watchman, send it "Prepare my review pack" before the call and reply to this email with what it gives you.\n\nNeed to move it? Just reply.\n\nBen Abel, Ophiro` });
+      await send({ from: FROM_EMAIL, to: [email], reply_to: NOTIFY_EMAIL || undefined, subject: 'Book your Google Ads review call with Ben Abel',
+        text: `Hi${name ? ' ' + name.split(' ')[0] : ''},\n\nThanks for booking a 1-hour Google Ads review call with me, Ben Abel. If you haven't picked your time yet, do it here:\n\n${link}\n\nUsing Watchman? Send it "Prepare my review pack" and paste what it gives you into the booking form, so the whole hour goes on fixes.\n\nBen Abel, Ophiro` });
     }
     if (RESEND_API_KEY && FROM_EMAIL && NOTIFY_EMAIL) {
-      await send({ from: FROM_EMAIL, to: [NOTIFY_EMAIL], subject: `Review call booked: ${when}`,
-        text: `Name: ${name}\nEmail: ${email}\nWhen: ${when}\nCalendar: ${ok ? 'booked' : 'NOT booked (Google not configured), add it manually'}\nNotes: ${s.metadata.notes || ''}\nSession: ${s.id}` });
+      await send({ from: FROM_EMAIL, to: [NOTIFY_EMAIL], subject: `Review call paid: ${name || email}`,
+        text: `Name: ${name}\nEmail: ${email}\nAmount: ${(s.amount_total / 100).toFixed(2)} ${String(s.currency).toUpperCase()}\nSession: ${s.id}\n\nThey book their time through cal.com.` });
     }
     return res.status(200).json({ ok: true });
   } catch (e) {
     console.error('review webhook', e.message);
-    return res.status(500).json({ error: 'Failed' }); // Stripe retries
+    return res.status(500).json({ error: 'Email failed' }); // Stripe retries
   }
 }
 
@@ -78,7 +73,7 @@ module.exports = async (req, res) => {
 
   const event = JSON.parse(buf.toString('utf8'));
   const s = event.data?.object;
-  if (s?.metadata?.product === 'review_call') return reviewCall(event, s, res);
+  if (s?.metadata?.product === 'review_call') return reviewCall(event, s, req, res);
   if (event.type !== 'checkout.session.completed' || !isPaidWatchman(s)) return res.status(200).json({ ignored: true });
 
   const email = s.customer_details?.email;

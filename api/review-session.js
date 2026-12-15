@@ -1,6 +1,16 @@
-// Confirms a paid review call for the booking page. Confirms the booking here too, in case the webhook is slow.
+// Verifies a paid review call and only then returns the private cal.com booking link.
+// Env: REVIEW_CAL_URL  e.g. https://cal.com/benabel/google-ads-review (a hidden cal.com event)
 const { stripe } = require('./_stripe');
-const { configured, confirmBooking } = require('./_gcal');
+
+function bookingLink(s) {
+  const base = process.env.REVIEW_CAL_URL;
+  if (!base) return null;
+  const u = new URL(base);
+  if (s.customer_details?.name) u.searchParams.set('name', s.customer_details.name);
+  if (s.customer_details?.email) u.searchParams.set('email', s.customer_details.email);
+  u.searchParams.set('metadata[stripe_session]', s.id);
+  return u.toString();
+}
 
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
@@ -9,14 +19,10 @@ module.exports = async (req, res) => {
   try {
     const s = await stripe('GET', `checkout/sessions/${id}`);
     if (!(s.payment_status === 'paid' && s.metadata?.product === 'review_call')) return res.status(200).json({ paid: false });
-    let meet = null;
-    if (configured()) {
-      const e = await confirmBooking({ sessionId: s.id, startIso: s.metadata.start, name: s.metadata.name || s.customer_details?.name, email: s.customer_details?.email, notes: s.metadata.notes }).catch((x) => { console.error('confirm', x.message); return null; });
-      meet = e?.hangoutLink || null;
-    }
-    return res.status(200).json({ paid: true, start: s.metadata.start, email: s.customer_details?.email || null, name: s.metadata.name || null, meet });
+    return res.status(200).json({ paid: true, email: s.customer_details?.email || null, name: s.customer_details?.name || null, bookUrl: bookingLink(s) });
   } catch (e) {
     console.error('review session', e.message);
     return res.status(404).json({ paid: false });
   }
 };
+module.exports.bookingLink = bookingLink;

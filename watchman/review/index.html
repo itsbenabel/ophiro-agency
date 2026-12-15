@@ -98,41 +98,20 @@ ul.covers{padding-left:20px;color:var(--ink-2)}
     <li>A short written plan emailed after the call</li>
   </ul>
 
-  <h2 style="margin-top:32px">Pick a time</h2>
-  <p class="small" data-tzline>Times are shown in your timezone.</p>
-  <div id="loading-slots" class="small">Loading available times…</div>
-  <div class="cols" id="picker" hidden>
-    <div><div class="days" id="days" role="group" aria-label="Day"></div></div>
-    <div><div class="times" id="times" role="group" aria-label="Time"></div></div>
-  </div>
-  <p class="error" id="slot-error" role="alert"></p>
-
-  <form id="details" hidden novalidate>
-    <div class="picked" id="picked"></div>
-    <label for="name">Your name</label><input id="name" name="name" autocomplete="name" required>
-    <label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required>
-    <label for="notes">What would you like help with? <span class="small">(optional)</span></label>
-    <textarea id="notes" name="notes" maxlength="450" placeholder="Using Watchman? Send it &quot;Prepare my review pack&quot; and paste the summary here, or just tell me what's worrying you."></textarea>
-    <p class="small">Don't include passwords or payment details. I'll ask for read-only access to your account by email before the call if it helps.</p>
-    <button class="btn" type="submit" id="pay">Continue to payment ($99)</button>
-    <p class="error" id="form-error" role="alert"></p>
-  </form>
+  <p style="margin-top:24px"><button class="btn" type="button" id="pay">Pay $99 and choose your time</button></p>
+  <p class="small">After payment you'll pick a time that suits you from my calendar.</p>
+  <p class="error" id="form-error" role="alert"></p>
   <div id="checkout" style="margin-top:24px"></div>
-  <p class="small" style="margin-top:28px">Need to reschedule? Reply to your confirmation email at least 24 hours before and I'll move it. Looking for ongoing help instead? <a href="/apply">Work with Ophiro over 3 months</a>.</p>
-</section>
-
-<section id="state-off" class="panel" hidden>
-  <h1>Booking opens soon</h1>
-  <p class="muted">Online booking for review calls with Ben Abel isn't open yet. Email <a href="mailto:ben@ophiro.xyz">ben@ophiro.xyz</a> and I'll find you a time.</p>
+  <p class="small" style="margin-top:28px">Need to reschedule? Use the link in your booking confirmation, at least 24 hours before. Looking for ongoing help instead? <a href="/apply">Work with Ophiro over 3 months</a>.</p>
 </section>
 
 <section id="state-done" hidden>
   <span class="badge">Payment confirmed</span>
-  <h1>You're booked in with Ben Abel</h1>
-  <p class="muted" id="done-when"></p>
-  <p class="muted">A calendar invite with the Google Meet link is on its way to <strong id="done-email">your inbox</strong>.</p>
-  <p id="done-meet" hidden><a class="btn" id="meet-link" href="#" target="_blank" rel="noopener">Google Meet link</a></p>
-  <p class="muted">Using Watchman? Before the call, send it <strong>Prepare my review pack</strong> and reply to your confirmation email with what it gives you, so the whole hour goes on fixes.</p>
+  <h1>Now choose your time with Ben Abel</h1>
+  <p class="muted">Pick a slot for your 1-hour call. You'll get a calendar invite with the video link straight away. We've also emailed <strong id="done-email">you</strong> a link back to this page in case you want to book later.</p>
+  <p id="book-wrap"><a class="btn" id="book" href="#" target="_blank" rel="noopener">Choose my time</a></p>
+  <p class="muted" id="book-missing" hidden>Ben will email you within one working day to arrange your time.</p>
+  <p class="muted">Using Watchman? Send it <strong>Prepare my review pack</strong> and paste what it gives you into the booking form, so the whole hour goes on fixes.</p>
 </section>
 
 <section id="state-unpaid" class="panel" hidden>
@@ -145,65 +124,28 @@ ul.covers{padding-left:20px;color:var(--ink-2)}
 <script>
 (function(){
   var $ = function(id){ return document.getElementById(id); };
-  var show = function(n){ ["pick","off","done","unpaid"].forEach(function(s){ $("state-"+s).hidden = s !== n; }); };
-  var tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
-  var fmtDay = function(d){ return d.toLocaleDateString("en-GB", { weekday:"short", day:"numeric", month:"short" }); };
-  var fmtTime = function(d){ return d.toLocaleTimeString("en-GB", { hour:"2-digit", minute:"2-digit" }); };
-  var fmtFull = function(d){ return d.toLocaleString("en-GB", { weekday:"long", day:"numeric", month:"long", hour:"2-digit", minute:"2-digit" }) + " (" + tz.replace(/_/g," ") + ")"; };
+  var show = function(n){ ["pick","done","unpaid"].forEach(function(s){ $("state-"+s).hidden = s !== n; }); };
   var sid = new URLSearchParams(location.search).get("session_id");
-
   if (sid) {
-    show("done"); $("done-when").textContent = "Confirming…";
+    show("done");
     fetch("/api/review-session?session_id=" + encodeURIComponent(sid)).then(function(r){ return r.json(); }).then(function(d){
       if (!d.paid) { show("unpaid"); return; }
-      $("done-when").textContent = "Your 1-hour call: " + fmtFull(new Date(d.start)) + ".";
       if (d.email) $("done-email").textContent = d.email;
-      if (d.meet) { $("meet-link").href = d.meet; $("done-meet").hidden = false; }
+      if (d.bookUrl) $("book").href = d.bookUrl; else { $("book-wrap").hidden = true; $("book-missing").hidden = false; }
     }).catch(function(){ show("unpaid"); });
     return;
   }
-
-  $("state-pick").querySelector("[data-tzline]").textContent = "Times are shown in your timezone (" + tz.replace(/_/g," ") + ").";
-  var chosen = null, byDay = {};
-  fetch("/api/review-slots").then(function(r){ return r.json(); }).then(function(d){
-    $("loading-slots").hidden = true;
-    if (d.configured === false) { show("off"); return; }
-    if (!d.slots || !d.slots.length) { $("slot-error").textContent = d.error || "No times free in the next three weeks. Email ben@ophiro.xyz and I'll find one."; return; }
-    d.slots.forEach(function(iso){ var k = new Date(iso).toDateString(); (byDay[k] = byDay[k] || []).push(iso); });
-    var days = $("days");
-    Object.keys(byDay).forEach(function(k, i){
-      var b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.setAttribute("aria-pressed","false");
-      b.innerHTML = fmtDay(new Date(byDay[k][0])) + "<small>" + byDay[k].length + " free</small>";
-      b.onclick = function(){ days.querySelectorAll(".chip").forEach(function(x){ x.setAttribute("aria-pressed","false"); }); b.setAttribute("aria-pressed","true"); renderTimes(k); };
-      days.appendChild(b); if (i === 0) b.click();
-    });
-    $("picker").hidden = false;
-  }).catch(function(){ $("loading-slots").hidden = true; $("slot-error").textContent = "Couldn't load times. Please refresh."; });
-
-  function renderTimes(k){
-    var t = $("times"); t.innerHTML = "";
-    byDay[k].forEach(function(iso){
-      var b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.textContent = fmtTime(new Date(iso));
-      b.setAttribute("aria-pressed", iso === chosen ? "true" : "false");
-      b.onclick = function(){ chosen = iso; t.querySelectorAll(".chip").forEach(function(x){ x.setAttribute("aria-pressed","false"); }); b.setAttribute("aria-pressed","true");
-        $("picked").textContent = "1-hour call with Ben Abel: " + fmtFull(new Date(iso)); $("details").hidden = false; $("name").focus(); };
-      t.appendChild(b);
-    });
-  }
-
   var stripeJs = function(pk){ return new Promise(function(res, rej){ var s = document.createElement("script"); s.src = "https://js.stripe.com/v3/"; s.onload = function(){ res(window.Stripe(pk)); }; s.onerror = rej; document.head.appendChild(s); }); };
-  $("details").addEventListener("submit", async function(e){
-    e.preventDefault(); $("form-error").textContent = "";
-    var btn = $("pay"); btn.disabled = true; btn.textContent = "Holding your time…";
+  $("pay").addEventListener("click", async function(){
+    var btn = this; $("form-error").textContent = ""; btn.disabled = true; btn.textContent = "Loading payment…";
     try {
-      var r = await fetch("/api/review-checkout", { method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({ start: chosen, name: $("name").value, email: $("email").value, notes: $("notes").value }) });
+      var r = await fetch("/api/review-checkout", { method:"POST" });
       var d = await r.json();
       if (!r.ok) throw new Error(d.error || "Something went wrong.");
       var stripe = await stripeJs(d.publishableKey);
       var co = await stripe.initEmbeddedCheckout({ fetchClientSecret: function(){ return Promise.resolve(d.clientSecret); } });
-      $("details").hidden = true; $("picker").hidden = true;
-      co.mount("#checkout"); $("checkout").scrollIntoView({ behavior:"smooth" });
-    } catch (x) { $("form-error").textContent = x.message; btn.disabled = false; btn.textContent = "Continue to payment ($99)"; }
+      btn.hidden = true; co.mount("#checkout"); $("checkout").scrollIntoView({ behavior:"smooth" });
+    } catch (x) { $("form-error").textContent = x.message; btn.disabled = false; btn.textContent = "Pay $99 and choose your time"; }
   });
 })();
 </script>
