@@ -364,17 +364,27 @@ footer a{color:var(--ink-2)}
     b.setAttribute("aria-label", "Inspect: " + f.t);
     b.addEventListener("click", function(){
       if (b.classList.contains("caught")) return;
-      b.classList.add("caught"); live--; caught++; risk += f.risk;
-      $("s-caught").textContent = caught; $("s-risk").textContent = money(risk);
-      feed.innerHTML = '<span class="new">&gt; CAUGHT:</span> ' + f.t;
+      b.classList.add("caught"); live--; caught++;
+      $("s-caught").textContent = caught;
+      feed.innerHTML = '<span class="new">&gt; ' + (b._auto ? 'WATCHMAN CAUGHT' : 'CAUGHT') + ':</span> ' + f.t;
       $("radar-finding").innerHTML = cardHtml(f);
       setTimeout(function(){ b.remove(); }, 450);
-      track("radar_catch", {});
+      if (!b._auto) track("radar_catch", {});
     });
     radar.appendChild(b); live++;
+    /* if nobody clicks it, Watchman catches it */
+    setTimeout(function(){ if (!b.classList.contains("caught") && b.isConnected) { b._auto = true; b.click(); } }, reduced ? 9000 : 6500);
     feed.innerHTML = '<span class="new">&gt; NEW SIGNAL:</span> ' + f.t + '. Click to inspect.';
   }
   setInterval(function(){ scans++; $("s-scans").textContent = scans; }, 700);
+  /* money at risk ticks up, like a leak, until it reaches the night's total */
+  var RISK_MAX = 789, riskEl = $("s-risk");
+  var leak = setInterval(function(){
+    risk = Math.min(RISK_MAX, risk + 1 + Math.floor(Math.random() * 6));
+    riskEl.textContent = money(risk);
+    riskEl.style.color = risk > 500 ? "var(--red)" : risk > 200 ? "var(--amber)" : "";
+    if (risk >= RISK_MAX) { clearInterval(leak); riskEl.parentNode.querySelector("span").textContent = "At risk tonight"; }
+  }, reduced ? 600 : 140);
   spawn(); setInterval(spawn, reduced ? 6000 : 3200);
 
   /* ---------- game ---------- */
