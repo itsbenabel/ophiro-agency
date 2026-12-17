@@ -188,6 +188,31 @@ p { line-height: 1.7; color: var(--body); }
 /* Calculator */
 
 
+/* Pricing */
+.pricing-section { background: #fff; }
+.pricing-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; max-width: 920px; margin: 0 auto; }
+.price-plan { padding: 36px 34px; background: var(--mist); border: 1px solid var(--line); border-radius: 18px; }
+.price-plan.is-accent { background: var(--navy); border-color: var(--navy); color: #fff; box-shadow: var(--shadow); }
+.price-plan-label { margin: 0 0 14px; text-transform: uppercase; letter-spacing: .1em; font-size: .66rem; font-weight: 750; color: #206ff3; }
+.price-plan.is-accent .price-plan-label { color: #8fc4ff; }
+.price-plan-amount { margin: 0 0 12px; font-size: clamp(2.2rem, 3.6vw, 2.9rem); font-weight: 650; letter-spacing: -.05em; line-height: 1; color: var(--ink); }
+.price-plan-amount span { margin-left: 4px; font-size: .9rem; font-weight: 500; letter-spacing: 0; color: var(--muted); }
+.price-plan.is-accent .price-plan-amount { color: #fff; }
+.price-plan.is-accent .price-plan-amount span { color: #9fb2c3; }
+.price-plan-fit { margin: 0 0 22px; font-size: .84rem; line-height: 1.55; }
+.price-plan.is-accent .price-plan-fit { color: #b4c3d1; }
+.price-plan-list { list-style: none; margin: 0; padding: 20px 0 0; border-top: 1px solid var(--line); display: grid; gap: 11px; }
+.price-plan.is-accent .price-plan-list { border-top-color: rgba(255,255,255,.12); }
+.price-plan-list li { display: flex; gap: 11px; align-items: flex-start; font-size: .86rem; line-height: 1.45; color: #33485b; }
+.price-plan.is-accent .price-plan-list li { color: #dbe6ef; }
+.price-plan-list li::before { content: "✓"; flex: none; margin-top: 1px; width: 20px; height: 20px; display: grid; place-items: center; border-radius: 50%; background: var(--soft-blue); color: #206ff3; font-size: .62rem; font-weight: 700; }
+.price-plan.is-accent .price-plan-list li::before { background: rgba(66,216,161,.14); color: #48d5a1; }
+.pricing-extras { max-width: 640px; margin: 28px auto 0; text-align: center; font-size: .84rem; color: #637283; }
+@media (max-width: 760px) {
+  .pricing-grid { grid-template-columns: 1fr; }
+  .price-plan { padding: 28px 24px; }
+}
+
 /* Watchman */
 .watchman-section { background: #fff; }
 .watchman-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 72px; align-items: center; }
