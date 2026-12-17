@@ -521,3 +521,8 @@ p { line-height: 1.7; color: var(--body); }
 .brand-logo { display: block; height: 34px; width: auto; }
 .footer-brand .brand-logo { height: 34px; }
 @media (max-width: 760px) { .brand-logo { height: 28px; } }
+
+.price-plan-amount small { margin-right: 6px; font-size: .9rem; font-weight: 500; letter-spacing: 0; color: var(--muted); }
+.price-plan.is-accent .price-plan-amount small { color: #9fb2c3; }
+.hero-qualifier { margin: 0; }
+.watchman-section { background: var(--mist); }
