@@ -67,8 +67,8 @@
     if (event.target.closest('[data-back]')) showStep(currentStep - 1);
   });
 
-  const LOW_BUDGET = ['Not advertising yet', 'Under £3,000'];
-  const LOW_VALUE = ['Under £3,000'];
+  const LOW_BUDGET = ['Not advertising yet', 'Under £1,000'];
+  const LOW_VALUE = [];
   applyForm?.addEventListener('change', (event) => {
     if (!['budget', 'value'].includes(event.target.name) || !budgetNote) return;
     const budget = applyForm.elements.budget.value;
@@ -129,7 +129,7 @@
       `Website: ${data.get('website')}`,
       `Service: ${data.get('service')}`,
       `Monthly Google Ads budget: ${data.get('budget')}`,
-      `Average customer value: ${data.get('value')}`,
+      `Business type: ${data.get('value')}`,
       `Phone: ${data.get('phone')}`,
     ].join('\n');
     startCalendar({ name: data.get('name'), email: data.get('email'), notes });
